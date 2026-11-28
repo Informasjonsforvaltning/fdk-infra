@@ -5,8 +5,6 @@ metadata:
   name: fdk-nginx-community
   labels:
     fdk.service: fdk-nginx-community
-  annotations:
-    cloud.google.com/backend-config: '{"default": "cloud-armor-datalandsbyen"}'
 spec:
   type: NodePort
   selector:

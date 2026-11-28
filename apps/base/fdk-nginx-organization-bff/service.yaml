@@ -5,8 +5,6 @@ metadata:
   name: fdk-nginx-organization-bff
   labels:
     fdk.service: fdk-nginx-organization-bff
-  annotations:
-    cloud.google.com/backend-config: '{"default": "cloud-armor-bff"}'
 spec:
   type: NodePort
   selector:
