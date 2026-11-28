@@ -6,7 +6,6 @@ resources:
   - certificates.yaml
   - gateways.yaml
   - redirect.yaml
-  - services.yaml
   - routes-staging.yaml
   - routes-edge.yaml
   - catch-all.yaml

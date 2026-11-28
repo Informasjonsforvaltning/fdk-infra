@@ -4,7 +4,7 @@
 apiVersion: networking.gke.io/v1
 kind: GCPBackendPolicy
 metadata:
-  name: catalog-comments-service-gateway
+  name: catalog-comments-service
   namespace: staging
 spec:
   default:
@@ -15,12 +15,12 @@ spec:
   targetRef:
     group: ""
     kind: Service
-    name: catalog-comments-service-gateway
+    name: catalog-comments-service
 ---
 apiVersion: networking.gke.io/v1
 kind: HealthCheckPolicy
 metadata:
-  name: catalog-comments-service-gateway
+  name: catalog-comments-service
   namespace: staging
 spec:
   default:
@@ -32,12 +32,12 @@ spec:
   targetRef:
     group: ""
     kind: Service
-    name: catalog-comments-service-gateway
+    name: catalog-comments-service
 ---
 apiVersion: networking.gke.io/v1
 kind: GCPBackendPolicy
 metadata:
-  name: concept-catalog-gateway
+  name: concept-catalog
   namespace: staging
 spec:
   default:
@@ -48,12 +48,12 @@ spec:
   targetRef:
     group: ""
     kind: Service
-    name: concept-catalog-gateway
+    name: concept-catalog
 ---
 apiVersion: networking.gke.io/v1
 kind: HealthCheckPolicy
 metadata:
-  name: concept-catalog-gateway
+  name: concept-catalog
   namespace: staging
 spec:
   default:
@@ -65,12 +65,12 @@ spec:
   targetRef:
     group: ""
     kind: Service
-    name: concept-catalog-gateway
+    name: concept-catalog
 ---
 apiVersion: networking.gke.io/v1
 kind: GCPBackendPolicy
 metadata:
-  name: dataset-catalog-gateway
+  name: dataset-catalog
   namespace: staging
 spec:
   default:
@@ -81,12 +81,12 @@ spec:
   targetRef:
     group: ""
     kind: Service
-    name: dataset-catalog-gateway
+    name: dataset-catalog
 ---
 apiVersion: networking.gke.io/v1
 kind: HealthCheckPolicy
 metadata:
-  name: dataset-catalog-gateway
+  name: dataset-catalog
   namespace: staging
 spec:
   default:
@@ -98,12 +98,12 @@ spec:
   targetRef:
     group: ""
     kind: Service
-    name: dataset-catalog-gateway
+    name: dataset-catalog
 ---
 apiVersion: networking.gke.io/v1
 kind: GCPBackendPolicy
 metadata:
-  name: fdk-admin-gui-gateway
+  name: fdk-admin-gui
   namespace: staging
 spec:
   default:
@@ -114,12 +114,12 @@ spec:
   targetRef:
     group: ""
     kind: Service
-    name: fdk-admin-gui-gateway
+    name: fdk-admin-gui
 ---
 apiVersion: networking.gke.io/v1
 kind: HealthCheckPolicy
 metadata:
-  name: fdk-admin-gui-gateway
+  name: fdk-admin-gui
   namespace: staging
 spec:
   default:
@@ -131,12 +131,12 @@ spec:
   targetRef:
     group: ""
     kind: Service
-    name: fdk-admin-gui-gateway
+    name: fdk-admin-gui
 ---
 apiVersion: networking.gke.io/v1
 kind: GCPBackendPolicy
 metadata:
-  name: fdk-mqa-scoring-api-gateway
+  name: fdk-mqa-scoring-api
   namespace: staging
 spec:
   default:
@@ -147,12 +147,12 @@ spec:
   targetRef:
     group: ""
     kind: Service
-    name: fdk-mqa-scoring-api-gateway
+    name: fdk-mqa-scoring-api
 ---
 apiVersion: networking.gke.io/v1
 kind: HealthCheckPolicy
 metadata:
-  name: fdk-mqa-scoring-api-gateway
+  name: fdk-mqa-scoring-api
   namespace: staging
 spec:
   default:
@@ -164,12 +164,12 @@ spec:
   targetRef:
     group: ""
     kind: Service
-    name: fdk-mqa-scoring-api-gateway
+    name: fdk-mqa-scoring-api
 ---
 apiVersion: networking.gke.io/v1
 kind: GCPBackendPolicy
 metadata:
-  name: fdk-nginx-community-gateway
+  name: fdk-nginx-community
   namespace: staging
 spec:
   default:
@@ -180,12 +180,12 @@ spec:
   targetRef:
     group: ""
     kind: Service
-    name: fdk-nginx-community-gateway
+    name: fdk-nginx-community
 ---
 apiVersion: networking.gke.io/v1
 kind: HealthCheckPolicy
 metadata:
-  name: fdk-nginx-community-gateway
+  name: fdk-nginx-community
   namespace: staging
 spec:
   default:
@@ -197,12 +197,12 @@ spec:
   targetRef:
     group: ""
     kind: Service
-    name: fdk-nginx-community-gateway
+    name: fdk-nginx-community
 ---
 apiVersion: networking.gke.io/v1
 kind: GCPBackendPolicy
 metadata:
-  name: fdk-nginx-dataservices-gateway
+  name: fdk-nginx-dataservices
   namespace: staging
 spec:
   default:
@@ -213,12 +213,12 @@ spec:
   targetRef:
     group: ""
     kind: Service
-    name: fdk-nginx-dataservices-gateway
+    name: fdk-nginx-dataservices
 ---
 apiVersion: networking.gke.io/v1
 kind: HealthCheckPolicy
 metadata:
-  name: fdk-nginx-dataservices-gateway
+  name: fdk-nginx-dataservices
   namespace: staging
 spec:
   default:
@@ -230,12 +230,12 @@ spec:
   targetRef:
     group: ""
     kind: Service
-    name: fdk-nginx-dataservices-gateway
+    name: fdk-nginx-dataservices
 ---
 apiVersion: networking.gke.io/v1
 kind: GCPBackendPolicy
 metadata:
-  name: fdk-nginx-organization-bff-gateway
+  name: fdk-nginx-organization-bff
   namespace: staging
 spec:
   default:
@@ -246,12 +246,12 @@ spec:
   targetRef:
     group: ""
     kind: Service
-    name: fdk-nginx-organization-bff-gateway
+    name: fdk-nginx-organization-bff
 ---
 apiVersion: networking.gke.io/v1
 kind: HealthCheckPolicy
 metadata:
-  name: fdk-nginx-organization-bff-gateway
+  name: fdk-nginx-organization-bff
   namespace: staging
 spec:
   default:
@@ -263,12 +263,12 @@ spec:
   targetRef:
     group: ""
     kind: Service
-    name: fdk-nginx-organization-bff-gateway
+    name: fdk-nginx-organization-bff
 ---
 apiVersion: networking.gke.io/v1
 kind: GCPBackendPolicy
 metadata:
-  name: fdk-nginx-registration-gateway
+  name: fdk-nginx-registration
   namespace: staging
 spec:
   default:
@@ -279,12 +279,12 @@ spec:
   targetRef:
     group: ""
     kind: Service
-    name: fdk-nginx-registration-gateway
+    name: fdk-nginx-registration
 ---
 apiVersion: networking.gke.io/v1
 kind: HealthCheckPolicy
 metadata:
-  name: fdk-nginx-registration-gateway
+  name: fdk-nginx-registration
   namespace: staging
 spec:
   default:
@@ -296,12 +296,12 @@ spec:
   targetRef:
     group: ""
     kind: Service
-    name: fdk-nginx-registration-gateway
+    name: fdk-nginx-registration
 ---
 apiVersion: networking.gke.io/v1
 kind: GCPBackendPolicy
 metadata:
-  name: fdk-nginx-search-gateway
+  name: fdk-nginx-search
   namespace: staging
 spec:
   default:
@@ -312,12 +312,12 @@ spec:
   targetRef:
     group: ""
     kind: Service
-    name: fdk-nginx-search-gateway
+    name: fdk-nginx-search
 ---
 apiVersion: networking.gke.io/v1
 kind: HealthCheckPolicy
 metadata:
-  name: fdk-nginx-search-gateway
+  name: fdk-nginx-search
   namespace: staging
 spec:
   default:
@@ -329,12 +329,12 @@ spec:
   targetRef:
     group: ""
     kind: Service
-    name: fdk-nginx-search-gateway
+    name: fdk-nginx-search
 ---
 apiVersion: networking.gke.io/v1
 kind: GCPBackendPolicy
 metadata:
-  name: fdk-nginx-sparql-gateway
+  name: fdk-nginx-sparql
   namespace: staging
 spec:
   default:
@@ -345,12 +345,12 @@ spec:
   targetRef:
     group: ""
     kind: Service
-    name: fdk-nginx-sparql-gateway
+    name: fdk-nginx-sparql
 ---
 apiVersion: networking.gke.io/v1
 kind: HealthCheckPolicy
 metadata:
-  name: fdk-nginx-sparql-gateway
+  name: fdk-nginx-sparql
   namespace: staging
 spec:
   default:
@@ -362,12 +362,12 @@ spec:
   targetRef:
     group: ""
     kind: Service
-    name: fdk-nginx-sparql-gateway
+    name: fdk-nginx-sparql
 ---
 apiVersion: networking.gke.io/v1
 kind: GCPBackendPolicy
 metadata:
-  name: organization-catalog-gateway
+  name: organization-catalog
   namespace: staging
 spec:
   default:
@@ -378,12 +378,12 @@ spec:
   targetRef:
     group: ""
     kind: Service
-    name: organization-catalog-gateway
+    name: organization-catalog
 ---
 apiVersion: networking.gke.io/v1
 kind: HealthCheckPolicy
 metadata:
-  name: organization-catalog-gateway
+  name: organization-catalog
   namespace: staging
 spec:
   default:
@@ -395,12 +395,12 @@ spec:
   targetRef:
     group: ""
     kind: Service
-    name: organization-catalog-gateway
+    name: organization-catalog
 ---
 apiVersion: networking.gke.io/v1
 kind: GCPBackendPolicy
 metadata:
-  name: terms-and-conditions-gateway
+  name: terms-and-conditions
   namespace: staging
 spec:
   default:
@@ -411,12 +411,12 @@ spec:
   targetRef:
     group: ""
     kind: Service
-    name: terms-and-conditions-gateway
+    name: terms-and-conditions
 ---
 apiVersion: networking.gke.io/v1
 kind: HealthCheckPolicy
 metadata:
-  name: terms-and-conditions-gateway
+  name: terms-and-conditions
   namespace: staging
 spec:
   default:
@@ -428,7 +428,7 @@ spec:
   targetRef:
     group: ""
     kind: Service
-    name: terms-and-conditions-gateway
+    name: terms-and-conditions
 ---
 apiVersion: networking.gke.io/v1
 kind: GCPBackendPolicy

@@ -14,7 +14,7 @@ spec:
     - registrering.demo.fellesdatakatalog.digdir.no
   rules:
     - backendRefs:
-        - name: fdk-nginx-registration-gateway
+        - name: fdk-nginx-registration
           port: 8080
       filters:
         - type: ResponseHeaderModifier
@@ -39,7 +39,7 @@ spec:
     - demo.fellesdatakatalog.digdir.no
   rules:
     - backendRefs:
-        - name: fdk-nginx-search-gateway
+        - name: fdk-nginx-search
           port: 8080
       filters:
         - type: ResponseHeaderModifier
@@ -62,7 +62,7 @@ spec:
     - concept-catalog.demo.fellesdatakatalog.digdir.no
   rules:
     - backendRefs:
-        - name: concept-catalog-gateway
+        - name: concept-catalog
           port: 8080
       filters:
         - type: ResponseHeaderModifier
@@ -85,7 +85,7 @@ spec:
     - admin.demo.fellesdatakatalog.digdir.no
   rules:
     - backendRefs:
-        - name: fdk-admin-gui-gateway
+        - name: fdk-admin-gui
           port: 8080
       filters:
         - type: ResponseHeaderModifier
@@ -109,7 +109,7 @@ spec:
     - organization-catalog.demo.fellesdatakatalog.digdir.no
   rules:
     - backendRefs:
-        - name: organization-catalog-gateway
+        - name: organization-catalog
           port: 8080
       filters:
         - type: ResponseHeaderModifier
@@ -132,7 +132,7 @@ spec:
     - dataservice-catalog.demo.fellesdatakatalog.digdir.no
   rules:
     - backendRefs:
-        - name: fdk-nginx-dataservices-gateway
+        - name: fdk-nginx-dataservices
           port: 8080
       filters:
         - type: ResponseHeaderModifier
@@ -155,7 +155,7 @@ spec:
     - terms.demo.fellesdatakatalog.digdir.no
   rules:
     - backendRefs:
-        - name: terms-and-conditions-gateway
+        - name: terms-and-conditions
           port: 8080
       filters:
         - type: ResponseHeaderModifier
@@ -178,7 +178,7 @@ spec:
     - organization-bff.demo.fellesdatakatalog.digdir.no
   rules:
     - backendRefs:
-        - name: fdk-nginx-organization-bff-gateway
+        - name: fdk-nginx-organization-bff
           port: 8080
       filters:
         - type: ResponseHeaderModifier
@@ -201,7 +201,7 @@ spec:
     - mqa-scoring-api.demo.fellesdatakatalog.digdir.no
   rules:
     - backendRefs:
-        - name: fdk-mqa-scoring-api-gateway
+        - name: fdk-mqa-scoring-api
           port: 8082
       filters:
         - type: ResponseHeaderModifier
@@ -224,7 +224,7 @@ spec:
     - dataset-catalog.demo.fellesdatakatalog.digdir.no
   rules:
     - backendRefs:
-        - name: dataset-catalog-gateway
+        - name: dataset-catalog
           port: 8080
       filters:
         - type: ResponseHeaderModifier
@@ -247,7 +247,7 @@ spec:
     - sparql.demo.fellesdatakatalog.digdir.no
   rules:
     - backendRefs:
-        - name: fdk-nginx-sparql-gateway
+        - name: fdk-nginx-sparql
           port: 8080
       filters:
         - type: ResponseHeaderModifier
@@ -270,7 +270,7 @@ spec:
     - catalog-comments.demo.fellesdatakatalog.digdir.no
   rules:
     - backendRefs:
-        - name: catalog-comments-service-gateway
+        - name: catalog-comments-service
           port: 8080
       filters:
         - type: ResponseHeaderModifier
