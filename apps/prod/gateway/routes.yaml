@@ -18,7 +18,7 @@ spec:
     - transportportal.no
   rules:
     - backendRefs:
-        - name: fdk-nginx-search-gateway
+        - name: fdk-nginx-search
           port: 8080
 ---
 apiVersion: gateway.networking.k8s.io/v1
@@ -34,7 +34,7 @@ spec:
     - registrering.fellesdatakatalog.digdir.no
   rules:
     - backendRefs:
-        - name: fdk-nginx-registration-gateway
+        - name: fdk-nginx-registration
           port: 8080
 ---
 apiVersion: gateway.networking.k8s.io/v1
@@ -50,7 +50,7 @@ spec:
     - dataservice-catalog.fellesdatakatalog.digdir.no
   rules:
     - backendRefs:
-        - name: fdk-nginx-dataservices-gateway
+        - name: fdk-nginx-dataservices
           port: 8080
 ---
 apiVersion: gateway.networking.k8s.io/v1
@@ -66,7 +66,7 @@ spec:
     - organization-bff.fellesdatakatalog.digdir.no
   rules:
     - backendRefs:
-        - name: fdk-nginx-organization-bff-gateway
+        - name: fdk-nginx-organization-bff
           port: 8080
 ---
 apiVersion: gateway.networking.k8s.io/v1
@@ -82,7 +82,7 @@ spec:
     - datalandsbyen.norge.no
   rules:
     - backendRefs:
-        - name: fdk-nginx-community-gateway
+        - name: fdk-nginx-community
           port: 8080
 ---
 apiVersion: gateway.networking.k8s.io/v1
@@ -98,7 +98,7 @@ spec:
     - sparql.fellesdatakatalog.digdir.no
   rules:
     - backendRefs:
-        - name: fdk-nginx-sparql-gateway
+        - name: fdk-nginx-sparql
           port: 8080
 ---
 apiVersion: gateway.networking.k8s.io/v1
@@ -114,7 +114,7 @@ spec:
     - concept-catalog.fellesdatakatalog.digdir.no
   rules:
     - backendRefs:
-        - name: concept-catalog-gateway
+        - name: concept-catalog
           port: 8080
 ---
 apiVersion: gateway.networking.k8s.io/v1
@@ -130,7 +130,7 @@ spec:
     - dataset-catalog.fellesdatakatalog.digdir.no
   rules:
     - backendRefs:
-        - name: dataset-catalog-gateway
+        - name: dataset-catalog
           port: 8080
 ---
 apiVersion: gateway.networking.k8s.io/v1
@@ -146,7 +146,7 @@ spec:
     - admin.fellesdatakatalog.digdir.no
   rules:
     - backendRefs:
-        - name: fdk-admin-gui-gateway
+        - name: fdk-admin-gui
           port: 8080
 ---
 apiVersion: gateway.networking.k8s.io/v1
@@ -162,7 +162,7 @@ spec:
     - cms.fellesdatakatalog.digdir.no
   rules:
     - backendRefs:
-        - name: fdk-cms-service-gateway
+        - name: fdk-cms-service
           port: 8080
 ---
 apiVersion: gateway.networking.k8s.io/v1
@@ -179,7 +179,7 @@ spec:
     - organization-catalog.fellesdatakatalog.digdir.no
   rules:
     - backendRefs:
-        - name: organization-catalog-gateway
+        - name: organization-catalog
           port: 8080
 ---
 apiVersion: gateway.networking.k8s.io/v1
@@ -195,7 +195,7 @@ spec:
     - terms.fellesdatakatalog.digdir.no
   rules:
     - backendRefs:
-        - name: terms-and-conditions-gateway
+        - name: terms-and-conditions
           port: 8080
 ---
 apiVersion: gateway.networking.k8s.io/v1
@@ -211,7 +211,7 @@ spec:
     - mqa-scoring-api.fellesdatakatalog.digdir.no
   rules:
     - backendRefs:
-        - name: fdk-mqa-scoring-api-gateway
+        - name: fdk-mqa-scoring-api
           port: 8082
 ---
 apiVersion: gateway.networking.k8s.io/v1
@@ -227,7 +227,7 @@ spec:
     - catalog-comments.fellesdatakatalog.digdir.no
   rules:
     - backendRefs:
-        - name: catalog-comments-service-gateway
+        - name: catalog-comments-service
           port: 8080
 ---
 # Hosts that also have an ingress-nginx Ingress. The Gateway sends them
