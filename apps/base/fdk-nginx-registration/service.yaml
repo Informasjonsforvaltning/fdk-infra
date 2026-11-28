@@ -5,8 +5,6 @@ metadata:
   name: fdk-nginx-registration
   labels:
     fdk.service: fdk-nginx-registration
-  annotations:
-    cloud.google.com/backend-config: '{"default": "cloud-armor-registration"}'
 spec:
   type: NodePort
   selector:
