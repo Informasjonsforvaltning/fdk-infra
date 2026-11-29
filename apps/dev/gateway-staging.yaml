@@ -12,8 +12,8 @@ spec:
   sourceRef:
     kind: GitRepository
     name: flux-system
-  # Cloud Armor policy names are substituted from the same Secret as the
-  # BackendConfigs. The Kustomization fails while the Secret is missing.
+  # Cloud Armor policy names are substituted from this Secret. The
+  # Kustomization fails while the Secret is missing.
   postBuild:
     substituteFrom:
       - kind: Secret
