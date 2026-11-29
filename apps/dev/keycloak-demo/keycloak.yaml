@@ -32,6 +32,19 @@ spec:
   livenessProbe:
     periodSeconds: 20
     failureThreshold: 5
+  unsupported:
+    podTemplate:
+      spec:
+        # preStop sleep plus time to finish in-flight requests.
+        terminationGracePeriodSeconds: 60
+        containers:
+          - name: keycloak
+            # Keep accepting connections until the endpoint is detached from
+            # the NEG.
+            lifecycle:
+              preStop:
+                sleep:
+                  seconds: 30
   features:
     enabled:
       - admin-fine-grained-authz
