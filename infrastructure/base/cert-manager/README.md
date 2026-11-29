@@ -1,6 +1,6 @@
 # Cert-Manager Infrastructure
 
-This directory contains the cert-manager configuration for automatic SSL/TLS certificate management.
+This directory contains the cert-manager configuration for internal TLS certificates.
 
 ## Overview
 
@@ -13,13 +13,15 @@ Cert-manager is a Kubernetes add-on that automates the management and issuance o
 
 ### 2. Helm Chart
 - **cert-manager**: Installed via Helm with security-focused configuration
-- **Version**: v1.13.3 (latest stable)
-- **CRDs**: Automatically installed
+- **Version**: pinned in `cert-manager.yaml`
+- **CRDs**: vendored in `crds.yaml`, not installed by the chart
 
 ### 3. Cluster Issuers
-- **letsencrypt-staging**: For testing certificates (no rate limits)
-- **letsencrypt-prod**: For production certificates
-- **selfsigned-issuer**: For internal/development certificates
+- **selfsigned-issuer**: Signs the root of the internal CA
+- **internal-ca**: Issues certificates for TLS between the Gateway and backends, such as Keycloak
+
+Certificates for the public hosts do not come from cert-manager. External Secrets
+delivers them from Secret Manager.
 
 ### 4. Network Policies
 - **cert-manager-network-policy**: Restricts network access for security
@@ -49,24 +51,10 @@ metadata:
 spec:
   secretName: my-app-tls
   issuerRef:
-    name: letsencrypt-prod
+    name: internal-ca
     kind: ClusterIssuer
   dnsNames:
     - my-app.fellesdatakatalog.digdir.no
-```
-
-### Use in Ingress
-```yaml
-apiVersion: networking.k8s.io/v1
-kind: Ingress
-metadata:
-  annotations:
-    cert-manager.io/cluster-issuer: letsencrypt-prod
-spec:
-  tls:
-    - hosts:
-        - my-app.fellesdatakatalog.digdir.no
-      secretName: my-app-tls
 ```
 
 ## Deployment
@@ -81,7 +69,7 @@ curl -fsSL -o infrastructure/base/cert-manager/crds.yaml \
 
 Upgrade one minor version at a time, as upstream requires. After each step, check
 that all Certificates stay `Ready` and that `notAfter`/`renewalTime` are unchanged,
-so nothing is re-issued needlessly against Let's Encrypt rate limits.
+so nothing is re-issued needlessly.
 
 Cert-manager is deployed via Flux CD:
 
@@ -106,23 +94,15 @@ kubectl get certificates -A
 ### Check certificate status
 ```bash
 kubectl describe certificate my-app-tls -n my-app
-kubectl describe order my-app-tls-order-123 -n my-app
+kubectl describe certificaterequest -n my-app
 ```
 
 ### Check issuer status
 ```bash
-kubectl describe clusterissuer letsencrypt-prod
+kubectl describe clusterissuer internal-ca
 ```
-
-## Let's Encrypt Rate Limits
-
-- **Staging**: No rate limits, suitable for testing
-- **Production**: 50 certificates per registered domain per week
-- **Duplicate certificates**: 5 per week per domain
 
 ## Security Notes
 
 - **Private keys**: Stored securely in Kubernetes secrets
-- **ACME challenges**: HTTP-01 challenges via NGINX ingress
-- **Email notifications**: Admin notifications for certificate issues
 - **Automatic renewal**: Certificates auto-renew before expiry
