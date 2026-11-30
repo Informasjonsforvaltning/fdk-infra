@@ -10,9 +10,7 @@ resources:
   - routes-edge.yaml
   - routes-monitoring.yaml
   - policies-monitoring.yaml
-  - catch-all.yaml
   - backend-tls.yaml
   - policies-gateway.yaml
-  - policies-nginx.yaml
   - policies-staging.yaml
   - probes.yaml

@@ -13,7 +13,6 @@ resources:
   - keycloak-operator-demo.yaml
   - keycloak-operator-staging.yaml
   - monitoring.yaml
-  - nginx.yaml
   - postgres-dumps
   - trivy.yaml
   - trust-manager.yaml
