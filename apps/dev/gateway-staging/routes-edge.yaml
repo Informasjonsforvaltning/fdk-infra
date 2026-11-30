@@ -1,4 +1,5 @@
-# Staging hosts on the edge Gateway. robots-txt answers robots.txt on every host.
+# Staging hosts on the edge Gateway. robots-txt answers robots.txt for the hosts
+# whose backend has no nginx of its own; those with one answer it themselves.
 ---
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
@@ -374,13 +375,6 @@ spec:
     - events.staging.fellesdatakatalog.digdir.no
     - services.staging.fellesdatakatalog.digdir.no
   rules:
-    - matches:
-        - path:
-            type: Exact
-            value: /robots.txt
-      backendRefs:
-        - name: robots-txt
-          port: 8080
     - backendRefs:
         - name: nginx-harvester
           port: 8080
@@ -615,13 +609,6 @@ spec:
     - information-models.staging.fellesdatakatalog.digdir.no
     - catalogs.staging.fellesdatakatalog.digdir.no
   rules:
-    - matches:
-        - path:
-            type: Exact
-            value: /robots.txt
-      backendRefs:
-        - name: robots-txt
-          port: 8080
     - backendRefs:
         - name: nginx-resource-identificators
           port: 8080

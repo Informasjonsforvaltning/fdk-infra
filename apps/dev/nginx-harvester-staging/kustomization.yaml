@@ -2,7 +2,16 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
 - ../../base/nginx-harvester
-- config-map.yaml
+configMapGenerator:
+  - name: nginx-harvester-server
+    namespace: staging
+    files:
+      - server.dataset.conf
+      - server.data-service.conf
+      - server.concept.conf
+      - server.information-model.conf
+      - server.event.conf
+      - server.service.conf
 patches:
   - patch: |-
       - op: add

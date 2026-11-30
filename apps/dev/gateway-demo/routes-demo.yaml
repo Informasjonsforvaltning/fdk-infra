@@ -61,6 +61,13 @@ spec:
   hostnames:
     - concept-catalog.demo.fellesdatakatalog.digdir.no
   rules:
+    - matches:
+        - path:
+            type: Exact
+            value: /robots.txt
+      backendRefs:
+        - name: robots-txt
+          port: 8080
     - backendRefs:
         - name: concept-catalog
           port: 8080
@@ -84,6 +91,13 @@ spec:
   hostnames:
     - admin.demo.fellesdatakatalog.digdir.no
   rules:
+    - matches:
+        - path:
+            type: Exact
+            value: /robots.txt
+      backendRefs:
+        - name: robots-txt
+          port: 8080
     - backendRefs:
         - name: fdk-admin-gui
           port: 8080
@@ -154,6 +168,13 @@ spec:
   hostnames:
     - terms.demo.fellesdatakatalog.digdir.no
   rules:
+    - matches:
+        - path:
+            type: Exact
+            value: /robots.txt
+      backendRefs:
+        - name: robots-txt
+          port: 8080
     - backendRefs:
         - name: terms-and-conditions
           port: 8080
@@ -200,6 +221,13 @@ spec:
   hostnames:
     - mqa-scoring-api.demo.fellesdatakatalog.digdir.no
   rules:
+    - matches:
+        - path:
+            type: Exact
+            value: /robots.txt
+      backendRefs:
+        - name: robots-txt
+          port: 8080
     - backendRefs:
         - name: fdk-mqa-scoring-api
           port: 8082
@@ -223,6 +251,13 @@ spec:
   hostnames:
     - dataset-catalog.demo.fellesdatakatalog.digdir.no
   rules:
+    - matches:
+        - path:
+            type: Exact
+            value: /robots.txt
+      backendRefs:
+        - name: robots-txt
+          port: 8080
     - backendRefs:
         - name: dataset-catalog
           port: 8080
@@ -269,6 +304,13 @@ spec:
   hostnames:
     - catalog-comments.demo.fellesdatakatalog.digdir.no
   rules:
+    - matches:
+        - path:
+            type: Exact
+            value: /robots.txt
+      backendRefs:
+        - name: robots-txt
+          port: 8080
     - backendRefs:
         - name: catalog-comments-service
           port: 8080

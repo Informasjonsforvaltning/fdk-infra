@@ -61,6 +61,13 @@ spec:
   hostnames:
     - concept-catalog.staging.fellesdatakatalog.digdir.no
   rules:
+    - matches:
+        - path:
+            type: Exact
+            value: /robots.txt
+      backendRefs:
+        - name: robots-txt
+          port: 8080
     - backendRefs:
         - name: concept-catalog
           port: 8080
@@ -84,6 +91,13 @@ spec:
   hostnames:
     - admin.staging.fellesdatakatalog.digdir.no
   rules:
+    - matches:
+        - path:
+            type: Exact
+            value: /robots.txt
+      backendRefs:
+        - name: robots-txt
+          port: 8080
     - backendRefs:
         - name: fdk-admin-gui
           port: 8080
@@ -154,6 +168,13 @@ spec:
   hostnames:
     - terms.staging.fellesdatakatalog.digdir.no
   rules:
+    - matches:
+        - path:
+            type: Exact
+            value: /robots.txt
+      backendRefs:
+        - name: robots-txt
+          port: 8080
     - backendRefs:
         - name: terms-and-conditions
           port: 8080
@@ -200,6 +221,13 @@ spec:
   hostnames:
     - mqa-scoring-api.staging.fellesdatakatalog.digdir.no
   rules:
+    - matches:
+        - path:
+            type: Exact
+            value: /robots.txt
+      backendRefs:
+        - name: robots-txt
+          port: 8080
     - backendRefs:
         - name: fdk-mqa-scoring-api
           port: 8082
@@ -223,6 +251,13 @@ spec:
   hostnames:
     - dataset-catalog.staging.fellesdatakatalog.digdir.no
   rules:
+    - matches:
+        - path:
+            type: Exact
+            value: /robots.txt
+      backendRefs:
+        - name: robots-txt
+          port: 8080
     - backendRefs:
         - name: dataset-catalog
           port: 8080
@@ -292,6 +327,13 @@ spec:
   hostnames:
     - catalog-comments.staging.fellesdatakatalog.digdir.no
   rules:
+    - matches:
+        - path:
+            type: Exact
+            value: /robots.txt
+      backendRefs:
+        - name: robots-txt
+          port: 8080
     - backendRefs:
         - name: catalog-comments-service
           port: 8080
