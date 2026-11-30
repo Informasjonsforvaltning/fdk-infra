@@ -6,13 +6,10 @@ metadata:
   namespace: flux-system
 spec:
   values:
+    # The edge Gateway routes the query frontend straight to its Service, behind IAP.
     queryFrontend:
       ingress:
-        hosts:
-          - host: thanos.dev.fellesdatakatalog.digdir.no
-            paths:
-              - path: /
-                pathType: Prefix
+        enabled: false
     storegateway:
       ingress:
         http:
