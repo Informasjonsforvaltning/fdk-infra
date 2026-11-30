@@ -23,23 +23,3 @@ spec:
             set:
               - name: X-Forwarded-Port
                 value: "443"
----
-# Lets the staging and demo routes send robots.txt and ACME challenges to
-# ingress-nginx.
-apiVersion: gateway.networking.k8s.io/v1beta1
-kind: ReferenceGrant
-metadata:
-  name: staging-routes
-  namespace: nginx
-spec:
-  from:
-    - group: gateway.networking.k8s.io
-      kind: HTTPRoute
-      namespace: staging
-    - group: gateway.networking.k8s.io
-      kind: HTTPRoute
-      namespace: demo
-  to:
-    - group: ""
-      kind: Service
-      name: nginx-gateway

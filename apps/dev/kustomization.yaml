@@ -17,6 +17,8 @@ resources:
   - keycloak-demo.yaml
   - fdk-nginx-sparql-staging.yaml
   - fdk-nginx-sparql-demo.yaml
+  - robots-txt-staging.yaml
+  - robots-txt-demo.yaml
   - fdk-nginx-registration-staging.yaml
   - fdk-nginx-registration-demo.yaml
   - fdk-nginx-dataservices-staging.yaml
