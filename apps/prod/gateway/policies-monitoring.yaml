@@ -1,0 +1,183 @@
+# Only members of the team's Google group get past IAP, which uses the
+# Google-managed OAuth client. Cloud Armor runs before IAP.
+---
+apiVersion: networking.gke.io/v1
+kind: GCPBackendPolicy
+metadata:
+  name: monitoring-kube-prometheus-stack-grafana
+  namespace: monitoring
+spec:
+  default:
+    iap:
+      enabled: true
+    logging:
+      enabled: true
+      sampleRate: 1000000
+    securityPolicy: ${CLOUD_ARMOR_POLICY_NGINX_CONTROLLER}
+    # Grafana Live keeps a websocket open, and the timeout caps its lifetime.
+    timeoutSec: 3600
+  targetRef:
+    group: ""
+    kind: Service
+    name: monitoring-kube-prometheus-stack-grafana
+---
+apiVersion: networking.gke.io/v1
+kind: HealthCheckPolicy
+metadata:
+  name: monitoring-kube-prometheus-stack-grafana
+  namespace: monitoring
+spec:
+  default:
+    config:
+      type: HTTP
+      httpHealthCheck:
+        portSpecification: USE_SERVING_PORT
+        requestPath: /api/health
+  targetRef:
+    group: ""
+    kind: Service
+    name: monitoring-kube-prometheus-stack-grafana
+---
+apiVersion: networking.gke.io/v1
+kind: GCPBackendPolicy
+metadata:
+  name: monitoring-kube-prometheus-prometheus
+  namespace: monitoring
+spec:
+  default:
+    iap:
+      enabled: true
+    logging:
+      enabled: true
+      sampleRate: 1000000
+    securityPolicy: ${CLOUD_ARMOR_POLICY_NGINX_CONTROLLER}
+    # Long-range queries can run past the default 30 seconds.
+    timeoutSec: 120
+  targetRef:
+    group: ""
+    kind: Service
+    name: monitoring-kube-prometheus-prometheus
+---
+apiVersion: networking.gke.io/v1
+kind: HealthCheckPolicy
+metadata:
+  name: monitoring-kube-prometheus-prometheus
+  namespace: monitoring
+spec:
+  default:
+    config:
+      type: HTTP
+      httpHealthCheck:
+        portSpecification: USE_SERVING_PORT
+        requestPath: /-/ready
+  targetRef:
+    group: ""
+    kind: Service
+    name: monitoring-kube-prometheus-prometheus
+---
+apiVersion: networking.gke.io/v1
+kind: GCPBackendPolicy
+metadata:
+  name: monitoring-kube-prometheus-alertmanager
+  namespace: monitoring
+spec:
+  default:
+    iap:
+      enabled: true
+    logging:
+      enabled: true
+      sampleRate: 1000000
+    securityPolicy: ${CLOUD_ARMOR_POLICY_NGINX_CONTROLLER}
+  targetRef:
+    group: ""
+    kind: Service
+    name: monitoring-kube-prometheus-alertmanager
+---
+apiVersion: networking.gke.io/v1
+kind: HealthCheckPolicy
+metadata:
+  name: monitoring-kube-prometheus-alertmanager
+  namespace: monitoring
+spec:
+  default:
+    config:
+      type: HTTP
+      httpHealthCheck:
+        portSpecification: USE_SERVING_PORT
+        requestPath: /-/ready
+  targetRef:
+    group: ""
+    kind: Service
+    name: monitoring-kube-prometheus-alertmanager
+---
+apiVersion: networking.gke.io/v1
+kind: GCPBackendPolicy
+metadata:
+  name: karma
+  namespace: monitoring
+spec:
+  default:
+    iap:
+      enabled: true
+    logging:
+      enabled: true
+      sampleRate: 1000000
+    securityPolicy: ${CLOUD_ARMOR_POLICY_NGINX_CONTROLLER}
+  targetRef:
+    group: ""
+    kind: Service
+    name: karma
+---
+apiVersion: networking.gke.io/v1
+kind: HealthCheckPolicy
+metadata:
+  name: karma
+  namespace: monitoring
+spec:
+  default:
+    config:
+      type: HTTP
+      httpHealthCheck:
+        portSpecification: USE_SERVING_PORT
+        requestPath: /health
+  targetRef:
+    group: ""
+    kind: Service
+    name: karma
+---
+apiVersion: networking.gke.io/v1
+kind: GCPBackendPolicy
+metadata:
+  name: monitoring-thanos-query-frontend
+  namespace: monitoring
+spec:
+  default:
+    iap:
+      enabled: true
+    logging:
+      enabled: true
+      sampleRate: 1000000
+    securityPolicy: ${CLOUD_ARMOR_POLICY_NGINX_CONTROLLER}
+    # Long-range queries can run past the default 30 seconds.
+    timeoutSec: 120
+  targetRef:
+    group: ""
+    kind: Service
+    name: monitoring-thanos-query-frontend
+---
+apiVersion: networking.gke.io/v1
+kind: HealthCheckPolicy
+metadata:
+  name: monitoring-thanos-query-frontend
+  namespace: monitoring
+spec:
+  default:
+    config:
+      type: HTTP
+      httpHealthCheck:
+        portSpecification: USE_SERVING_PORT
+        requestPath: /-/ready
+  targetRef:
+    group: ""
+    kind: Service
+    name: monitoring-thanos-query-frontend

@@ -8,4 +8,5 @@ resources:
   - routes-monitoring.yaml
   - backend-tls.yaml
   - policies.yaml
+  - policies-monitoring.yaml
   - probes.yaml
