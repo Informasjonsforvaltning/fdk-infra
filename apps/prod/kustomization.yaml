@@ -9,6 +9,7 @@ resources:
   - keycloak.yaml
   - gateway.yaml
   - fdk-nginx-sparql.yaml
+  - robots-txt.yaml
   - fdk-nginx-registration.yaml
   - fdk-nginx-dataservices.yaml
   - fdk-nginx-organization-bff.yaml

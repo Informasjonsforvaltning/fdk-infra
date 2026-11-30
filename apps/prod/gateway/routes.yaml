@@ -1,4 +1,4 @@
-# Hosts with no ingress-nginx Ingress, sent straight to their backend.
+# Hosts sent straight to their backend for every path.
 ---
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
@@ -230,9 +230,9 @@ spec:
         - name: catalog-comments-service
           port: 8080
 ---
-# Hosts that also have an ingress-nginx Ingress. The Gateway sends them
-# straight to the app, and only robots.txt to ingress-nginx, which answers it
-# for every host.
+# Hosts whose robots.txt goes to robots-txt, which answers Disallow: / since
+# none of them belong in a search index. Every other path goes straight to the
+# app.
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
@@ -250,8 +250,8 @@ spec:
             type: Exact
             value: /robots.txt
       backendRefs:
-        - name: prod-nginx-gateway
-          port: 80
+        - name: robots-txt
+          port: 8080
     - backendRefs:
         - name: access-request-api
           port: 8080
@@ -273,8 +273,8 @@ spec:
             type: Exact
             value: /robots.txt
       backendRefs:
-        - name: prod-nginx-gateway
-          port: 80
+        - name: robots-txt
+          port: 8080
     - backendRefs:
         - name: fdk-llm-search-service
           port: 8080
@@ -296,8 +296,8 @@ spec:
             type: Exact
             value: /robots.txt
       backendRefs:
-        - name: prod-nginx-gateway
-          port: 80
+        - name: robots-txt
+          port: 8080
     - backendRefs:
         - name: keycloak-service
           port: 8443
@@ -319,8 +319,8 @@ spec:
             type: Exact
             value: /robots.txt
       backendRefs:
-        - name: prod-nginx-gateway
-          port: 80
+        - name: robots-txt
+          port: 8080
     - backendRefs:
         - name: concept-catalog-frontend
           port: 8080
@@ -342,8 +342,8 @@ spec:
             type: Exact
             value: /robots.txt
       backendRefs:
-        - name: prod-nginx-gateway
-          port: 80
+        - name: robots-txt
+          port: 8080
     - backendRefs:
         - name: catalog-admin-frontend
           port: 8080
@@ -365,8 +365,8 @@ spec:
             type: Exact
             value: /robots.txt
       backendRefs:
-        - name: prod-nginx-gateway
-          port: 80
+        - name: robots-txt
+          port: 8080
     - backendRefs:
         - name: catalog-admin-service
           port: 8080
@@ -388,8 +388,8 @@ spec:
             type: Exact
             value: /robots.txt
       backendRefs:
-        - name: prod-nginx-gateway
-          port: 80
+        - name: robots-txt
+          port: 8080
     - backendRefs:
         - name: catalog-history-service
           port: 8080
@@ -411,8 +411,8 @@ spec:
             type: Exact
             value: /robots.txt
       backendRefs:
-        - name: prod-nginx-gateway
-          port: 80
+        - name: robots-txt
+          port: 8080
     - backendRefs:
         - name: catalog-portal-frontend
           port: 8080
@@ -434,8 +434,8 @@ spec:
             type: Exact
             value: /robots.txt
       backendRefs:
-        - name: prod-nginx-gateway
-          port: 80
+        - name: robots-txt
+          port: 8080
     - backendRefs:
         - name: catalog-view-api
           port: 8080
@@ -457,8 +457,8 @@ spec:
             type: Exact
             value: /robots.txt
       backendRefs:
-        - name: prod-nginx-gateway
-          port: 80
+        - name: robots-txt
+          port: 8080
     - backendRefs:
         - name: data-service-catalog
           port: 8080
@@ -480,8 +480,8 @@ spec:
             type: Exact
             value: /robots.txt
       backendRefs:
-        - name: prod-nginx-gateway
-          port: 80
+        - name: robots-txt
+          port: 8080
     - backendRefs:
         - name: dataset-catalog-frontend
           port: 8080
@@ -503,8 +503,8 @@ spec:
             type: Exact
             value: /robots.txt
       backendRefs:
-        - name: prod-nginx-gateway
-          port: 80
+        - name: robots-txt
+          port: 8080
     - backendRefs:
         - name: data-service-catalog-frontend
           port: 8080
@@ -526,8 +526,8 @@ spec:
             type: Exact
             value: /robots.txt
       backendRefs:
-        - name: prod-nginx-gateway
-          port: 80
+        - name: robots-txt
+          port: 8080
     - backendRefs:
         - name: fdk-harvest-admin-service
           port: 8080
@@ -549,8 +549,8 @@ spec:
             type: Exact
             value: /robots.txt
       backendRefs:
-        - name: prod-nginx-gateway
-          port: 80
+        - name: robots-txt
+          port: 8080
     - backendRefs:
         - name: fdk-resource-service
           port: 8080
@@ -572,8 +572,8 @@ spec:
             type: Exact
             value: /robots.txt
       backendRefs:
-        - name: prod-nginx-gateway
-          port: 80
+        - name: robots-txt
+          port: 8080
     - backendRefs:
         - name: fdk-search-service
           port: 8080
@@ -595,8 +595,8 @@ spec:
             type: Exact
             value: /robots.txt
       backendRefs:
-        - name: prod-nginx-gateway
-          port: 80
+        - name: robots-txt
+          port: 8080
     - backendRefs:
         - name: service-catalog-frontend
           port: 8080
@@ -618,8 +618,8 @@ spec:
             type: Exact
             value: /robots.txt
       backendRefs:
-        - name: prod-nginx-gateway
-          port: 80
+        - name: robots-txt
+          port: 8080
     - backendRefs:
         - name: service-catalog
           port: 8080
@@ -641,8 +641,8 @@ spec:
             type: Exact
             value: /robots.txt
       backendRefs:
-        - name: prod-nginx-gateway
-          port: 80
+        - name: robots-txt
+          port: 8080
     - backendRefs:
         - name: fdk-statistics-service
           port: 8080
