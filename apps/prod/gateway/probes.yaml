@@ -35,6 +35,8 @@ spec:
         - https://catalog-history.fellesdatakatalog.digdir.no/
         - https://catalog-portal.fellesdatakatalog.digdir.no/
         - https://catalog-view.api.fellesdatakatalog.digdir.no/
+        - https://catalog.api.fellesdatakatalog.digdir.no/
+        - https://catalogs.fellesdatakatalog.digdir.no/
         - https://cms.fellesdatakatalog.digdir.no/
         - https://concept-catalog.fellesdatakatalog.digdir.no/
         - https://data-service-catalog.api.fellesdatakatalog.digdir.no/
@@ -46,6 +48,8 @@ spec:
         - https://datatjenestekatalog.fellesdatakatalog.digdir.no/
         - https://fellesdatakatalog.digdir.no/
         - https://harvest-admin.api.fellesdatakatalog.digdir.no/
+        - https://informasjonsmodellkatalog.fellesdatakatalog.digdir.no/
+        - https://information-models.fellesdatakatalog.digdir.no/
         - https://mqa-scoring-api.fellesdatakatalog.digdir.no/
         - https://nap.fellesdatakatalog.digdir.no/
         - https://organization-bff.fellesdatakatalog.digdir.no/

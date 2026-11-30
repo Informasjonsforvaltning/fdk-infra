@@ -230,6 +230,24 @@ spec:
         - name: catalog-comments-service
           port: 8080
 ---
+# The information model and catalog URIs, resolved against catalog-backend.
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: nginx-resource-identificators
+  namespace: prod
+spec:
+  parentRefs:
+    - name: prod
+      sectionName: https
+  hostnames:
+    - information-models.fellesdatakatalog.digdir.no
+    - catalogs.fellesdatakatalog.digdir.no
+  rules:
+    - backendRefs:
+        - name: nginx-resource-identificators
+          port: 8080
+---
 # Hosts whose robots.txt goes to robots-txt, which answers Disallow: / since
 # none of them belong in a search index. Every other path goes straight to the
 # app.
@@ -645,4 +663,50 @@ spec:
           port: 8080
     - backendRefs:
         - name: fdk-statistics-service
+          port: 8080
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: catalog-backend
+  namespace: prod
+spec:
+  parentRefs:
+    - name: prod
+      sectionName: https
+  hostnames:
+    - catalog.api.fellesdatakatalog.digdir.no
+  rules:
+    - matches:
+        - path:
+            type: Exact
+            value: /robots.txt
+      backendRefs:
+        - name: robots-txt
+          port: 8080
+    - backendRefs:
+        - name: catalog-backend
+          port: 8080
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: information-model-catalog-frontend
+  namespace: prod
+spec:
+  parentRefs:
+    - name: prod
+      sectionName: https
+  hostnames:
+    - informasjonsmodellkatalog.fellesdatakatalog.digdir.no
+  rules:
+    - matches:
+        - path:
+            type: Exact
+            value: /robots.txt
+      backendRefs:
+        - name: robots-txt
+          port: 8080
+    - backendRefs:
+        - name: information-model-catalog-frontend
           port: 8080

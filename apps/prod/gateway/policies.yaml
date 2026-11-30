@@ -1126,3 +1126,102 @@ spec:
     group: ""
     kind: Service
     name: robots-txt
+---
+apiVersion: networking.gke.io/v1
+kind: GCPBackendPolicy
+metadata:
+  name: catalog-backend
+  namespace: prod
+spec:
+  default:
+    logging:
+      enabled: true
+      sampleRate: 1000000
+    securityPolicy: ${CLOUD_ARMOR_POLICY_REGISTRATION}
+  targetRef:
+    group: ""
+    kind: Service
+    name: catalog-backend
+---
+apiVersion: networking.gke.io/v1
+kind: HealthCheckPolicy
+metadata:
+  name: catalog-backend
+  namespace: prod
+spec:
+  default:
+    config:
+      type: HTTP
+      httpHealthCheck:
+        portSpecification: USE_SERVING_PORT
+        requestPath: /ready
+  targetRef:
+    group: ""
+    kind: Service
+    name: catalog-backend
+---
+apiVersion: networking.gke.io/v1
+kind: GCPBackendPolicy
+metadata:
+  name: information-model-catalog-frontend
+  namespace: prod
+spec:
+  default:
+    logging:
+      enabled: true
+      sampleRate: 1000000
+    securityPolicy: ${CLOUD_ARMOR_POLICY_REGISTRATION}
+  targetRef:
+    group: ""
+    kind: Service
+    name: information-model-catalog-frontend
+---
+apiVersion: networking.gke.io/v1
+kind: HealthCheckPolicy
+metadata:
+  name: information-model-catalog-frontend
+  namespace: prod
+spec:
+  default:
+    config:
+      type: HTTP
+      httpHealthCheck:
+        portSpecification: USE_SERVING_PORT
+        requestPath: /api/ping
+  targetRef:
+    group: ""
+    kind: Service
+    name: information-model-catalog-frontend
+---
+# nginx-resource-identificators answers 404 on /, so the check is TCP.
+apiVersion: networking.gke.io/v1
+kind: GCPBackendPolicy
+metadata:
+  name: nginx-resource-identificators
+  namespace: prod
+spec:
+  default:
+    logging:
+      enabled: true
+      sampleRate: 1000000
+    securityPolicy: ${CLOUD_ARMOR_POLICY_SERVICES}
+  targetRef:
+    group: ""
+    kind: Service
+    name: nginx-resource-identificators
+---
+apiVersion: networking.gke.io/v1
+kind: HealthCheckPolicy
+metadata:
+  name: nginx-resource-identificators
+  namespace: prod
+spec:
+  default:
+    config:
+      type: TCP
+      tcpHealthCheck:
+        portSpecification: USE_SERVING_PORT
+  targetRef:
+    group: ""
+    kind: Service
+    name: nginx-resource-identificators
