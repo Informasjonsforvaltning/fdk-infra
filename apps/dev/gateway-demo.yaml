@@ -8,7 +8,7 @@ spec:
   interval: 1m0s
   retryInterval: 10s
   path: ./apps/dev/gateway-demo
-  # gateway-staging owns the listener and ReferenceGrant the routes use.
+  # gateway-staging owns the listener the routes use.
   dependsOn:
     - name: gateway-staging
   prune: true
