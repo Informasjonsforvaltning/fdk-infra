@@ -53,6 +53,7 @@ All sensitive values are stored in `terraform.tfvars.secret-manager` including:
 - **Networking**: CIDR blocks and IP addresses
 - **Storage**: Bucket names and project numbers
 - **Snapshots**: MongoDB snapshot references for disk restoration
+- **IAP**: the principals allowed through IAP (`iap_accessors`)
 
 > **Note**: This configuration was abstracted from an existing environment. All resources are already deployed and managed through Terraform state.
 

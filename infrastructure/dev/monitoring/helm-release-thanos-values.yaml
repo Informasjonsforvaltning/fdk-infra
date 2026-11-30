@@ -16,8 +16,4 @@ spec:
     storegateway:
       ingress:
         http:
-          hosts:
-            - host: thanos-store.dev.fellesdatakatalog.digdir.no
-              paths:
-                - path: /
-                  pathType: Prefix
+          enabled: false

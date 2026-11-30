@@ -34,8 +34,8 @@ spec:
             matchLabels:
               kubernetes.io/metadata.name: staging
 ---
-# Edge hosts. Staging and demo hosts are routed directly; everything else
-# (dev monitoring) goes on to ingress-nginx.
+# Edge hosts. Staging and demo hosts and the dev monitoring hosts are routed
+# directly; everything else goes on to ingress-nginx.
 apiVersion: gateway.networking.k8s.io/v1
 kind: Gateway
 metadata:
@@ -87,7 +87,7 @@ spec:
           selector:
             matchLabels:
               kubernetes.io/metadata.name: demo
-    # Everything else goes on to ingress-nginx.
+    # The dev monitoring hosts, and everything else on to ingress-nginx.
     - name: https
       port: 443
       protocol: HTTPS
@@ -104,5 +104,9 @@ spec:
         namespaces:
           from: Selector
           selector:
-            matchLabels:
-              kubernetes.io/metadata.name: nginx
+            matchExpressions:
+              - key: kubernetes.io/metadata.name
+                operator: In
+                values:
+                  - monitoring
+                  - nginx

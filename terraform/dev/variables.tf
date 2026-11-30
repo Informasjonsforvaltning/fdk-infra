@@ -376,3 +376,10 @@ variable "postgres_dump_retention_days" {
   default     = 30
 }
 
+variable "iap_accessors" {
+  description = "Principals allowed through IAP, such as group:<address> - kept in Secret Manager"
+  sensitive   = true
+  type        = list(string)
+  # With the default, nobody gets through IAP.
+  default = []
+}

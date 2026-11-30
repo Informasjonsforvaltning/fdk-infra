@@ -8,6 +8,8 @@ resources:
   - redirect.yaml
   - routes-staging.yaml
   - routes-edge.yaml
+  - routes-monitoring.yaml
+  - policies-monitoring.yaml
   - catch-all.yaml
   - backend-tls.yaml
   - policies-gateway.yaml
