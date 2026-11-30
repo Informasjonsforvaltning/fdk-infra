@@ -1,10 +1,45 @@
-# Monitoring hosts stay on ingress-nginx, which does basic auth for all of them
-# except grafana, which has its own login.
+# Monitoring hosts, routed straight to their Services in the monitoring
+# namespace. IAP in front of each one decides who gets in; see
+# policies-monitoring.yaml.
 ---
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
-  name: monitoring
+  name: grafana
+  namespace: prod
+spec:
+  parentRefs:
+    - name: prod
+      sectionName: https
+  hostnames:
+    - grafana.fellesdatakatalog.digdir.no
+  rules:
+    - backendRefs:
+        - name: monitoring-kube-prometheus-stack-grafana
+          namespace: monitoring
+          port: 80
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: prometheus
+  namespace: prod
+spec:
+  parentRefs:
+    - name: prod
+      sectionName: https
+  hostnames:
+    - prometheus.fellesdatakatalog.digdir.no
+  rules:
+    - backendRefs:
+        - name: monitoring-kube-prometheus-prometheus
+          namespace: monitoring
+          port: 9090
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: alertmanager
   namespace: prod
 spec:
   parentRefs:
@@ -12,21 +47,70 @@ spec:
       sectionName: https
   hostnames:
     - alertmanager.fellesdatakatalog.digdir.no
-    - grafana.fellesdatakatalog.digdir.no
-    - karma.fellesdatakatalog.digdir.no
-    - prometheus.fellesdatakatalog.digdir.no
-    - thanos.fellesdatakatalog.digdir.no
-    - thanos-store.fellesdatakatalog.digdir.no
   rules:
     - backendRefs:
-        - name: prod-nginx-gateway
+        - name: monitoring-kube-prometheus-alertmanager
+          namespace: monitoring
+          port: 9093
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: karma
+  namespace: prod
+spec:
+  parentRefs:
+    - name: prod
+      sectionName: https
+  hostnames:
+    - karma.fellesdatakatalog.digdir.no
+  rules:
+    - backendRefs:
+        - name: karma
+          namespace: monitoring
           port: 80
-      filters:
-        # Same as the BackendConfig on the controller Service: the load
-        # balancer sends no X-Forwarded-Port, and nginx would otherwise pass
-        # port 80 on to the apps.
-        - type: RequestHeaderModifier
-          requestHeaderModifier:
-            set:
-              - name: X-Forwarded-Port
-                value: "443"
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: thanos
+  namespace: prod
+spec:
+  parentRefs:
+    - name: prod
+      sectionName: https
+  hostnames:
+    - thanos.fellesdatakatalog.digdir.no
+  rules:
+    - backendRefs:
+        - name: monitoring-thanos-query-frontend
+          namespace: monitoring
+          port: 9090
+---
+# Lets the monitoring routes in prod reach the Services in monitoring.
+apiVersion: gateway.networking.k8s.io/v1beta1
+kind: ReferenceGrant
+metadata:
+  name: prod-routes
+  namespace: monitoring
+spec:
+  from:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      namespace: prod
+  to:
+    - group: ""
+      kind: Service
+      name: monitoring-kube-prometheus-stack-grafana
+    - group: ""
+      kind: Service
+      name: monitoring-kube-prometheus-prometheus
+    - group: ""
+      kind: Service
+      name: monitoring-kube-prometheus-alertmanager
+    - group: ""
+      kind: Service
+      name: karma
+    - group: ""
+      kind: Service
+      name: monitoring-thanos-query-frontend

@@ -4,6 +4,8 @@
 # The certificate, HTTPS and HTTP server error alerts read these probes and
 # group by hostname or URL, so a host that is also on an Ingress is not
 # reported twice.
+# The monitoring hosts are left out: IAP redirects every path to Google sign-in,
+# so a probe would only measure Google's page and certificate.
 ---
 apiVersion: monitoring.coreos.com/v1
 kind: Probe
@@ -24,7 +26,6 @@ spec:
         - https://access-request.api.fellesdatakatalog.digdir.no/
         - https://admin.fellesdatakatalog.digdir.no/
         - https://aisearch.api.fellesdatakatalog.digdir.no/
-        - https://alertmanager.fellesdatakatalog.digdir.no/
         # The root redirects to the admin console.
         - https://auth.fellesdatakatalog.digdir.no/realms/fdk/.well-known/openid-configuration
         - https://begrepskatalog.fellesdatakatalog.digdir.no/
@@ -44,15 +45,12 @@ spec:
         - https://datasettkatalog.fellesdatakatalog.digdir.no/
         - https://datatjenestekatalog.fellesdatakatalog.digdir.no/
         - https://fellesdatakatalog.digdir.no/
-        - https://grafana.fellesdatakatalog.digdir.no/
         - https://harvest-admin.api.fellesdatakatalog.digdir.no/
-        - https://karma.fellesdatakatalog.digdir.no/
         - https://mqa-scoring-api.fellesdatakatalog.digdir.no/
         - https://nap.fellesdatakatalog.digdir.no/
         - https://organization-bff.fellesdatakatalog.digdir.no/
         - https://organization-catalog.fellesdatakatalog.digdir.no/
         - https://organization-catalogue.fellesdatakatalog.digdir.no/
-        - https://prometheus.fellesdatakatalog.digdir.no/
         - https://registrering.fellesdatakatalog.digdir.no/
         - https://resource.api.fellesdatakatalog.digdir.no/
         - https://search.api.fellesdatakatalog.digdir.no/
@@ -61,8 +59,6 @@ spec:
         - https://sparql.fellesdatakatalog.digdir.no/
         - https://statistics.api.fellesdatakatalog.digdir.no/
         - https://terms.fellesdatakatalog.digdir.no/
-        - https://thanos-store.fellesdatakatalog.digdir.no/
-        - https://thanos.fellesdatakatalog.digdir.no/
         - https://transportportal.no/
         - https://www.data.norge.no/
         - https://www.fellesdatakatalog.digdir.no/
