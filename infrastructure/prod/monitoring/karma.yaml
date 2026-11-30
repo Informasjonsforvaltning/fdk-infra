@@ -1,18 +1,8 @@
 ---
+# The prod Gateway routes karma straight to its Service, behind IAP.
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: karma
   namespace: monitoring
-spec:
-  rules:
-    - host: karma.fellesdatakatalog.digdir.no
-      http:
-        paths:
-          - path: /
-            pathType: Prefix
-            backend:
-              service:
-                name: karma
-                port:
-                  number: 80
+$patch: delete

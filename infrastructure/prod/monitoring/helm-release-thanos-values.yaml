@@ -6,13 +6,10 @@ metadata:
   namespace: flux-system
 spec:
   values:
+    # The prod Gateway routes the query frontend straight to its Service, behind IAP.
     queryFrontend:
       ingress:
-        hosts:
-          - host: thanos.fellesdatakatalog.digdir.no
-            paths:
-              - path: /
-                pathType: Prefix
+        enabled: false
     storegateway:
       ingress:
         http:
