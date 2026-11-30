@@ -19,6 +19,7 @@ locals {
     }
     registration = {
       "begrepskatalog.fellesdatakatalog.digdir.no" = { priority = 1400, count = 500, interval_sec = 10 }
+      "catalog.api.fellesdatakatalog.digdir.no"    = { priority = 1401, count = 100, interval_sec = 10 }
     }
     search = {
       "search.api.fellesdatakatalog.digdir.no" = { priority = 1400, count = 100, interval_sec = 10 }
