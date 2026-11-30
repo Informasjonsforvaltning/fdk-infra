@@ -6,15 +6,23 @@ metadata:
   namespace: flux-system
 spec:
   values:
+    # The prod Gateway routes these hosts straight to the Services, behind IAP.
+    # The chart derives the external URLs from the Ingress hosts, so they are
+    # set here instead; alert links and Grafana's absolute URLs depend on them.
     alertmanager:
       ingress:
-        hosts:
-          - alertmanager.fellesdatakatalog.digdir.no
+        enabled: false
+      alertmanagerSpec:
+        externalUrl: https://alertmanager.fellesdatakatalog.digdir.no
     grafana:
       ingress:
-        hosts:
-          - grafana.fellesdatakatalog.digdir.no
+        enabled: false
+      grafana.ini:
+        server:
+          domain: grafana.fellesdatakatalog.digdir.no
+          root_url: https://grafana.fellesdatakatalog.digdir.no
     prometheus:
       ingress:
-        hosts:
-          - prometheus.fellesdatakatalog.digdir.no
+        enabled: false
+      prometheusSpec:
+        externalUrl: https://prometheus.fellesdatakatalog.digdir.no
