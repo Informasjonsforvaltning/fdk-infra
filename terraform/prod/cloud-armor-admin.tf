@@ -57,7 +57,7 @@ resource "google_compute_security_policy" "admin" {
 
     match {
       expr {
-        expression = var.cloud_armor_waf_expressions.nginx_controller_block
+        expression = var.cloud_armor_waf_expressions.edge_block
       }
     }
 

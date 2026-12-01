@@ -31,7 +31,7 @@ resource "google_compute_security_policy" "edge" {
 
     match {
       expr {
-        expression = var.cloud_armor_waf_expressions.nginx_controller
+        expression = var.cloud_armor_waf_expressions.edge
       }
     }
 
