@@ -51,7 +51,7 @@ resource "google_compute_security_policy" "admin" {
     priority = 1001
   }
 
-  # Same block as the nginx-controller policy. The pinned preview is deliberate.
+  # Same block as the edge policy. The pinned preview is deliberate.
   rule {
     action = "deny(403)"
 

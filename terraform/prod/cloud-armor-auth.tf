@@ -25,7 +25,7 @@ resource "google_compute_security_policy" "auth" {
     priority = 2147483647
   }
 
-  # Reuses the nginx-controller WAF expression, so Keycloak gets the same WAF
+  # Reuses the edge policy's WAF expression, so Keycloak gets the same WAF
   # rules as the hosts on that policy.
   rule {
     action = "deny(403)"
@@ -56,7 +56,7 @@ resource "google_compute_security_policy" "auth" {
     priority = 1085
   }
 
-  # Same block as the nginx-controller policy. The pinned preview is deliberate.
+  # Same block as the edge policy. The pinned preview is deliberate.
   rule {
     action = "deny(403)"
 
