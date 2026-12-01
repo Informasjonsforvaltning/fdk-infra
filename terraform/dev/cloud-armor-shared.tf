@@ -5,8 +5,8 @@ locals {
   # Forum paths carry user-chosen slugs that can contain these words.
   cloud_armor_internal_path_prefixes = "request.path.urlDecode().lower().matches('^/+(?:ping|ready|prometheus|actuator|metrics)|/[.][.]?(?:/|$)|;')"
 
-  # Per-host request limits matching the ingress-nginx annotations, counted per
-  # client IP: limit-rps becomes count per 10 s, limit-rpm count per 60 s.
+  # Per-host request limits, counted per client IP. A limit of N requests per
+  # second is written as count N×10 per 10 s, and N per minute as count N per 60 s.
   cloud_armor_throttles = {
     admin = {
       "catalog-admin-service.staging.fellesdatakatalog.digdir.no" = { priority = 1400, count = 60, interval_sec = 10 }
@@ -16,7 +16,7 @@ locals {
       "catalog-history.demo.fellesdatakatalog.digdir.no"          = { priority = 1411, count = 10, interval_sec = 10 }
     }
     # The admin GUI requests the status of every datasource at once when its
-    # list loads, so harvest-admin.api allows more than its annotation.
+    # list loads, so harvest-admin.api gets a higher limit than the other hosts.
     harvesters = {
       "harvest-admin.api.staging.fellesdatakatalog.digdir.no" = { priority = 1400, count = 500, interval_sec = 10 }
       "harvest-admin.api.demo.fellesdatakatalog.digdir.no"    = { priority = 1410, count = 500, interval_sec = 10 }

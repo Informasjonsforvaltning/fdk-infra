@@ -25,8 +25,8 @@ resource "google_compute_security_policy" "auth" {
     priority = 2147483647
   }
 
-  # Reuses the nginx-controller WAF expression, so Keycloak gets the same rules
-  # as on ingress-nginx.
+  # Reuses the nginx-controller WAF expression, so Keycloak gets the same WAF
+  # rules as the hosts on that policy.
   rule {
     action = "deny(403)"
 
