@@ -51,13 +51,6 @@ spec:
     queryFrontend:
       enabled: true
       replicaCount: 1
-      ingress:
-        enabled: true
-        className: nginx
-        annotations:
-          nginx.ingress.kubernetes.io/auth-type: basic
-          nginx.ingress.kubernetes.io/auth-secret: ingress-basic-auth
-          nginx.ingress.kubernetes.io/auth-realm: Authentication Required
       resources:
         requests:
           memory: 150Mi
@@ -72,14 +65,6 @@ spec:
       probes:
         startup:
           failureThreshold: 240
-      ingress:
-        http:
-          enabled: true
-          className: nginx
-          annotations:
-            nginx.ingress.kubernetes.io/auth-type: basic
-            nginx.ingress.kubernetes.io/auth-secret: ingress-basic-auth
-            nginx.ingress.kubernetes.io/auth-realm: Authentication Required
       resources:
         requests:
           memory: 2500Mi

@@ -14,10 +14,9 @@ spec:
         # The load balancer keeps answering when a backend is down, with 502 or
         # 503, so neither TargetDown (the blackbox exporter itself answers) nor
         # HTTPSNoResponse (status code 0 only) fires. Source metric is the
-        # kubernetes-ingresses blackbox job plus the Probes for hosts served by
-        # a Gateway. The same URL can be probed over both schemes and from both
-        # sources, so `target` is the URL without its scheme and the worst
-        # status wins. Redirects are followed, so a host that redirects to a
+        # blackbox Probes next to the Gateway routes. `target` is the URL
+        # without its scheme, and the worst status wins when a URL is probed
+        # more than once. Redirects are followed, so a host that redirects to a
         # login page reports the status of that page. Only 5xx counts: many API
         # hosts answer 401 or 404 on `/` by design.
         - alert: HTTPServerError

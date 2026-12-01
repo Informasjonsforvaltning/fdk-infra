@@ -13,7 +13,7 @@ spec:
         # Replaces the chart's built-in TargetDown, disabled in the HelmRelease.
         # That one aggregates the targets away and can only report a percentage.
         # Alerting per target keeps the identity: `app` on pod targets,
-        # `service`/`pod` on ServiceMonitor targets, `instance` on ingress probes
+        # `service`/`pod` on ServiceMonitor targets, `instance` on blackbox probes
         # where the URL is the only identifier. Alertmanager groups by alertname
         # and namespace, so several targets arrive as one message listing each.
         - alert: TargetDown
