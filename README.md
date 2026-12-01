@@ -8,7 +8,7 @@ The infrastructure leverages GitOps principles to manage Kubernetes deployments.
 - **Flux CD**: For continuous deployment and synchronization of Kubernetes manifests.
 - **Prometheus & Grafana**: For monitoring and alerting.
 - **Thanos**: For long-term storage of Prometheus metrics.
-- **NGINX Ingress Controller**: For managing external access to services.
+- **GKE Gateway**: For managing external access to services, with Cloud Armor and, for the monitoring tools, IAP in front.
 - **Elasticsearch (ECK)**: For search capabilities.
 - **Trivy Operator**: For vulnerability scanning.
 - **External Secrets Operator**: For managing secrets from external sources.
@@ -39,7 +39,6 @@ fdk-infra/
 - Ensure the following tools are installed:
   - [Flux CLI](https://fluxcd.io/docs/installation/)
   - [kubectl](https://kubernetes.io/docs/tasks/tools/)
-  - [htpasswd](https://httpd.apache.org/docs/current/programs/htpasswd.html)
   - [Terraform](https://developer.hashicorp.com/terraform/tutorials/aws-get-started/install-cli) (for infrastructure management)
   - [Google Cloud CLI](https://cloud.google.com/sdk/docs/install) (for GCP authentication)
 - Access to the target Kubernetes cluster
@@ -115,6 +114,6 @@ Secrets Operator.
 To add one:
 
 1. Create the secret in Secret Manager. The payload is a JSON object whose keys become the
-   keys of the Kubernetes Secret, for example `{"auth": "<htpasswd line>"}`.
+   keys of the Kubernetes Secret, for example `{"username": "<user>", "password": "<password>"}`.
 2. Add an `ExternalSecret` under `infrastructure/<env>/external-secrets/crs/<namespace>/`,
    using `dataFrom.extract` to pull every key, or `data` to pick individual ones.

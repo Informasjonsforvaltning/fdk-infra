@@ -1064,39 +1064,6 @@ spec:
 apiVersion: networking.gke.io/v1
 kind: GCPBackendPolicy
 metadata:
-  name: prod-nginx-gateway
-  namespace: prod
-spec:
-  default:
-    logging:
-      enabled: true
-      sampleRate: 1000000
-    securityPolicy: ${CLOUD_ARMOR_POLICY_NGINX_CONTROLLER}
-  targetRef:
-    group: ""
-    kind: Service
-    name: prod-nginx-gateway
----
-apiVersion: networking.gke.io/v1
-kind: HealthCheckPolicy
-metadata:
-  name: prod-nginx-gateway
-  namespace: prod
-spec:
-  default:
-    config:
-      type: HTTP
-      httpHealthCheck:
-        portSpecification: USE_SERVING_PORT
-        requestPath: /healthz
-  targetRef:
-    group: ""
-    kind: Service
-    name: prod-nginx-gateway
----
-apiVersion: networking.gke.io/v1
-kind: GCPBackendPolicy
-metadata:
   name: robots-txt
   namespace: prod
 spec:
