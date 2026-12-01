@@ -6,9 +6,8 @@ metadata:
   namespace: flux-system
 spec:
   values:
-    # The prod Gateway routes these hosts straight to the Services, behind IAP, so
-    # the chart has no Ingress hosts to derive the external URLs from. Alert
-    # links and Grafana's absolute URLs depend on them.
+    # Without these the chart falls back to in-cluster or localhost URLs, which
+    # break the links in alerts and in Grafana.
     alertmanager:
       alertmanagerSpec:
         externalUrl: https://alertmanager.fellesdatakatalog.digdir.no
