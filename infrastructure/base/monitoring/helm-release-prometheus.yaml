@@ -170,13 +170,6 @@ spec:
         cluster-autoscaler.kubernetes.io/safe-to-evict: "true"
       service:
         type: NodePort
-      ingress:
-        enabled: true
-        annotations:
-          kubernetes.io/ingress.class: nginx
-          nginx.ingress.kubernetes.io/auth-type: basic
-          nginx.ingress.kubernetes.io/auth-secret: ingress-basic-auth
-          nginx.ingress.kubernetes.io/auth-realm: Authentication Required
       alertmanagerSpec:
         logLevel: debug
         # Routing lives in `config` below, so this selector deliberately matches no
@@ -300,15 +293,6 @@ spec:
         type: NodePort
       serviceMonitor:
         scrapeTimeout: 10s
-      ingress:
-        enabled: true
-        annotations:
-          kubernetes.io/ingress.class: nginx
-          nginx.ingress.kubernetes.io/server-snippet: |
-            location /metrics {
-              deny all;
-              return 404;
-            }
       persistence:
         enabled: true
         type: pvc
@@ -317,13 +301,6 @@ spec:
       enabled: true
       service:
         type: NodePort
-      ingress:
-        enabled: true
-        annotations:
-          kubernetes.io/ingress.class: nginx
-          nginx.ingress.kubernetes.io/auth-type: basic
-          nginx.ingress.kubernetes.io/auth-secret: ingress-basic-auth
-          nginx.ingress.kubernetes.io/auth-realm: Authentication Required
       thanosService:
         enabled: true
       prometheusSpec:
@@ -397,45 +374,3 @@ spec:
                 action: replace
                 regex: (.+)
                 target_label: fdk_service
-          # Use blackbox to gather metrics regarding ingresses.
-          # Source: https://github.com/prometheus/prometheus/blob/c1b669bf9b0b1286ece53c977262089119783105/documentation/examples/prometheus-kubernetes.yml#L224-L260
-          - job_name: kubernetes-ingresses
-            scrape_interval: 1m
-            metrics_path: /probe
-            params:
-              module:
-                - http_2xx
-            kubernetes_sd_configs:
-              - role: ingress
-            relabel_configs:
-              # Keep only ingresses a probe target can be built from. A hostless
-              # ingress leaves __param_target unset, and blackbox answers /probe
-              # without a target with 400 Bad Request. Same regex as the rule
-              # below so the two cannot drift apart.
-              - source_labels:
-                  - __meta_kubernetes_ingress_scheme
-                  - __address__
-                  - __meta_kubernetes_ingress_path
-                regex: (.+);(.+);(.+?)\*?$
-                action: keep
-              - source_labels:
-                  - __meta_kubernetes_ingress_scheme
-                  - __address__
-                  - __meta_kubernetes_ingress_path
-                # Modfied from (.+);(.+);(.+) to remove trailing *
-                regex: (.+);(.+);(.+?)\*?$
-                replacement: ${1}://${2}${3}
-                target_label: __param_target
-              - target_label: __address__
-                replacement: monitoring-blackbox-exporter-prometheus-blackbox-exporter.monitoring.svc.cluster.local:9115
-              - source_labels:
-                  - __param_target
-                target_label: instance
-              - action: labelmap
-                regex: __meta_kubernetes_ingress_label_(.+)
-              - source_labels:
-                  - __meta_kubernetes_namespace
-                target_label: namespace
-              - source_labels:
-                  - __meta_kubernetes_ingress_name
-                target_label: ingress

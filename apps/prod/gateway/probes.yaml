@@ -1,9 +1,7 @@
-# Blackbox probes for the prod hosts. Prometheus discovers probe targets from
-# Ingresses but not from HTTPRoutes, so each hostname the Gateway serves gets an
+# Blackbox probes for the prod hosts. Prometheus does not discover probe
+# targets from HTTPRoutes, so each hostname the Gateway serves gets an
 # https://<host>/ target here, or another path when the root only redirects.
-# The certificate, HTTPS and HTTP server error alerts read these probes and
-# group by hostname or URL, so a host that is also on an Ingress is not
-# reported twice.
+# The certificate, HTTPS and HTTP server error alerts read these probes.
 # The monitoring hosts are left out: IAP redirects every path to Google sign-in,
 # so a probe would only measure Google's page and certificate.
 ---
