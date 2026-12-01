@@ -128,7 +128,7 @@ terraform import <resource_type>.<resource_name> <resource_id>
 
 This configuration manages:
 - **16 Compute Disks** for Kafka, MongoDB, RabbitMQ and other stateful services
-- **11 Cloud Armor Policies** with dynamic WAF rules and opt-outs
+- **12 Cloud Armor Policies** with dynamic WAF rules and opt-outs
 - **9 Service Accounts** for various services and CI/CD
 - **6 Global IP Addresses** for load balancers
 - **4 Storage Buckets** for Cloud Functions and metrics
