@@ -1,0 +1,6 @@
+- op: add
+  path: /spec/template/spec/containers/0/volumeMounts/-
+  value:
+    mountPath: /etc/nginx/conf.d/server.informationmodels.conf
+    name: config-server
+    subPath: server.informationmodels.conf

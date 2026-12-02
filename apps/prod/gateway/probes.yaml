@@ -48,6 +48,7 @@ spec:
         - https://harvest-admin.api.fellesdatakatalog.digdir.no/
         - https://informasjonsmodellkatalog.fellesdatakatalog.digdir.no/
         - https://information-models.fellesdatakatalog.digdir.no/
+        - https://informationmodels.fellesdatakatalog.digdir.no/
         - https://mqa-scoring-api.fellesdatakatalog.digdir.no/
         - https://nap.fellesdatakatalog.digdir.no/
         - https://organization-bff.fellesdatakatalog.digdir.no/
