@@ -230,7 +230,8 @@ spec:
         - name: catalog-comments-service
           port: 8080
 ---
-# The information model and catalog URIs, resolved against catalog-backend.
+# The information model and catalog URIs, resolved against catalog-backend, and
+# the information model harvester host, redirected to resource.api.
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
@@ -243,6 +244,7 @@ spec:
   hostnames:
     - information-models.fellesdatakatalog.digdir.no
     - catalogs.fellesdatakatalog.digdir.no
+    - informationmodels.fellesdatakatalog.digdir.no
   rules:
     - backendRefs:
         - name: nginx-resource-identificators

@@ -8,4 +8,10 @@ configMapGenerator:
   - name: nginx-resource-identificators-server
     files:
       - server.information-models.conf
+      - server.informationmodels.conf
       - server.catalogs.conf
+patches:
+  - path: deployment-patch.yaml
+    target:
+      kind: Deployment
+      name: nginx-resource-identificators
