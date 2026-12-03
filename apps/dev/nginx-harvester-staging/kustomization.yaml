@@ -6,10 +6,6 @@ configMapGenerator:
   - name: nginx-harvester-server
     namespace: staging
     files:
-      - server.dataset.conf
-      - server.data-service.conf
-      - server.concept.conf
-      - server.information-model.conf
       - server.event.conf
       - server.service.conf
 patches:
