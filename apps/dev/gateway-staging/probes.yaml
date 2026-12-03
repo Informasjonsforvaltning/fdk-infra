@@ -43,7 +43,6 @@ spec:
         - https://dataset-catalog.staging.fellesdatakatalog.digdir.no/
         - https://datasettkatalog.staging.fellesdatakatalog.digdir.no/
         - https://datatjenestekatalog.staging.fellesdatakatalog.digdir.no/
-        - https://events.staging.fellesdatakatalog.digdir.no/
         - https://harvest-admin.api.staging.fellesdatakatalog.digdir.no/
         - https://informasjonsmodellkatalog.staging.fellesdatakatalog.digdir.no/
         - https://information-models.staging.fellesdatakatalog.digdir.no/
@@ -57,7 +56,6 @@ spec:
         - https://search.api.staging.fellesdatakatalog.digdir.no/
         - https://service-catalog.api.staging.fellesdatakatalog.digdir.no/
         - https://service-catalog.staging.fellesdatakatalog.digdir.no/
-        - https://services.staging.fellesdatakatalog.digdir.no/
         - https://skosmos.staging.fellesdatakatalog.digdir.no/
         - https://sparql.staging.fellesdatakatalog.digdir.no/
         - https://staging.fellesdatakatalog.digdir.no/

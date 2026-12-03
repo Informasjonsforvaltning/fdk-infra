@@ -7,8 +7,6 @@ resources:
   - elasticsearch-demo.yaml
   - gateway-staging.yaml
   - gateway-demo.yaml
-  - nginx-harvester-staging.yaml
-  - nginx-harvester-demo.yaml
   - nginx-catalog-staging.yaml
   - nginx-catalog-demo.yaml
   - nginx-resource-identificators-staging.yaml
