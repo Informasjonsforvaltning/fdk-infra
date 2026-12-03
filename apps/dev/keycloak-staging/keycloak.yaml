@@ -4,10 +4,10 @@ metadata:
   name: keycloak
   namespace: staging
 spec:
-  # Staging runs its own sso image, pinned by digest, ahead of the operator
-  # default that demo and prod use. Remove this and startOptimized once the
-  # operator default reaches the same Keycloak version.
-  image: ghcr.io/informasjonsforvaltning/sso@sha256:f2a36760c17574b76bbce2a30c2e2089c9232882754d5bfdb6457b4f5f5249fe
+  # Each environment pins its own sso image by digest, so a new version can
+  # run in one environment before the others. This overrides the operator's
+  # default image.
+  image: ghcr.io/informasjonsforvaltning/sso:26.8.2@sha256:b9e35939be30eeb5823166c27a5b7322b16b73799a88392a3665c2467e27cb8b
   # The image is not built with kc.sh build, so the operator must not add
   # --optimized, which it does by default when spec.image is set.
   startOptimized: false
