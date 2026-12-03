@@ -39,7 +39,6 @@ spec:
         - https://datasettkatalog.demo.fellesdatakatalog.digdir.no/
         - https://datatjenestekatalog.demo.fellesdatakatalog.digdir.no/
         - https://demo.fellesdatakatalog.digdir.no/
-        - https://events.demo.fellesdatakatalog.digdir.no/
         - https://harvest-admin.api.demo.fellesdatakatalog.digdir.no/
         - https://informasjonsmodellkatalog.demo.fellesdatakatalog.digdir.no/
         - https://information-models.demo.fellesdatakatalog.digdir.no/
@@ -53,7 +52,6 @@ spec:
         - https://search.api.demo.fellesdatakatalog.digdir.no/
         - https://service-catalog.api.demo.fellesdatakatalog.digdir.no/
         - https://service-catalog.demo.fellesdatakatalog.digdir.no/
-        - https://services.demo.fellesdatakatalog.digdir.no/
         - https://skosmos.demo.fellesdatakatalog.digdir.no/
         - https://sparql.demo.fellesdatakatalog.digdir.no/
         - https://statistics.api.demo.fellesdatakatalog.digdir.no/

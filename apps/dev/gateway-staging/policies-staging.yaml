@@ -1064,38 +1064,6 @@ spec:
 apiVersion: networking.gke.io/v1
 kind: GCPBackendPolicy
 metadata:
-  name: nginx-harvester
-  namespace: staging
-spec:
-  default:
-    logging:
-      enabled: true
-      sampleRate: 1000000
-    securityPolicy: ${CLOUD_ARMOR_POLICY_HARVESTERS}
-  targetRef:
-    group: ""
-    kind: Service
-    name: nginx-harvester
----
-apiVersion: networking.gke.io/v1
-kind: HealthCheckPolicy
-metadata:
-  name: nginx-harvester
-  namespace: staging
-spec:
-  default:
-    config:
-      type: TCP
-      tcpHealthCheck:
-        portSpecification: USE_SERVING_PORT
-  targetRef:
-    group: ""
-    kind: Service
-    name: nginx-harvester
----
-apiVersion: networking.gke.io/v1
-kind: GCPBackendPolicy
-metadata:
   name: nginx-resource-identificators
   namespace: staging
 spec:
