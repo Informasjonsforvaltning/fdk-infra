@@ -7,7 +7,7 @@ spec:
   # Each environment pins its own sso image by digest, so a new version can
   # run in one environment before the others. This overrides the operator's
   # default image.
-  image: ghcr.io/informasjonsforvaltning/sso:26.8.2@sha256:400919d1eff46d66c39ef3cc0dffdea73f6082a38de9b4c5afec78a22335d6e6
+  image: ghcr.io/informasjonsforvaltning/sso:26.8.2@sha256:75f1ec1c0501bfa24c872d6b3a9d3dd7418b3b90a0ea11aa885c03e462058988
   # The image is not built with kc.sh build, so the operator must not add
   # --optimized, which it does by default when spec.image is set.
   startOptimized: false
