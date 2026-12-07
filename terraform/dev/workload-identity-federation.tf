@@ -18,14 +18,15 @@ resource "google_iam_workload_identity_pool_provider" "github" {
   disabled                           = false
 
   attribute_mapping = {
-    "google.subject"             = "assertion.sub"
-    "attribute.repository"       = "assertion.repository"
-    "attribute.actor"            = "assertion.actor"
-    "attribute.ref"              = "assertion.ref"
-    "attribute.repository_owner" = "assertion.repository_owner"
+    "google.subject"                = "assertion.sub"
+    "attribute.repository"          = "assertion.repository"
+    "attribute.actor"               = "assertion.actor"
+    "attribute.ref"                 = "assertion.ref"
+    "attribute.repository_owner"    = "assertion.repository_owner"
+    "attribute.repository_owner_id" = "assertion.repository_owner_id"
   }
 
-  attribute_condition = "assertion.repository_owner=='${var.github_organization}'"
+  attribute_condition = "assertion.repository_owner_id in ${jsonencode(var.github_organization_ids)}"
 
   oidc {
     issuer_uri = "https://token.actions.githubusercontent.com"
@@ -172,4 +173,14 @@ output "terraform_plan_sa_service_account" {
 output "k8s_deploy_sa_service_account" {
   description = "The Kubernetes deploy CI service account email"
   value       = google_service_account.k8s_deploy_sa.email
+}
+
+# Let the deploy workflows of the same repositories log in as the autodeploy
+# service account without a key. Its project roles are custom roles managed
+# outside Terraform, and they cover what the deploys need.
+resource "google_service_account_iam_member" "github_actions_autodeploy" {
+  for_each           = toset(var.k8s_deploy_allowed_repos)
+  service_account_id = google_service_account.autodeploy_sa.name
+  role               = "roles/iam.workloadIdentityUser"
+  member             = "principalSet://iam.googleapis.com/projects/${data.google_project.current.number}/locations/global/workloadIdentityPools/${google_iam_workload_identity_pool.github_actions.workload_identity_pool_id}/attribute.repository/${each.value}"
 }
