@@ -28,7 +28,7 @@ variable "github_organization" {
 }
 
 variable "k8s_deploy_allowed_repos" {
-  description = "List of repositories allowed to use k8s deploy service account - kept in Secret Manager"
+  description = "Repositories allowed to impersonate the k8s deploy and autodeploy service accounts - kept in Secret Manager"
   type        = list(string)
 }
 
