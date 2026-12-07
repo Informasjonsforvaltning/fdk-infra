@@ -25,7 +25,7 @@ resource "google_iam_workload_identity_pool_provider" "github" {
     "attribute.repository_owner" = "assertion.repository_owner"
   }
 
-  attribute_condition = "assertion.repository_owner=='${var.github_organization}'"
+  attribute_condition = "assertion.repository_owner_id=='${var.github_organization_id}'"
 
   oidc {
     issuer_uri = "https://token.actions.githubusercontent.com"

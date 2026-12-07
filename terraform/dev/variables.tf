@@ -27,6 +27,12 @@ variable "github_organization" {
   type        = string
 }
 
+variable "github_organization_id" {
+  description = "Numeric GitHub organization ID for Workload Identity Federation. Unlike the name, it cannot be taken over if the organization is renamed or deleted"
+  type        = string
+  default     = "33871228"
+}
+
 variable "k8s_deploy_allowed_repos" {
   description = "Repositories allowed to impersonate the k8s deploy and autodeploy service accounts - kept in Secret Manager"
   type        = list(string)
