@@ -27,10 +27,15 @@ variable "github_organization" {
   type        = string
 }
 
-variable "github_organization_id" {
-  description = "Numeric GitHub organization ID for Workload Identity Federation. Unlike the name, it cannot be taken over if the organization is renamed or deleted"
-  type        = string
-  default     = "33871228"
+variable "github_organization_ids" {
+  description = "Numeric IDs of the GitHub organizations allowed to use Workload Identity Federation. Unlike a name, an ID cannot be taken over if the organization is renamed or deleted"
+  type        = list(string)
+  default     = ["33871228", "61868437"]
+
+  validation {
+    condition     = length(var.github_organization_ids) > 0 && alltrue([for id in var.github_organization_ids : can(regex("^[0-9]+$", id))])
+    error_message = "github_organization_ids must list at least one numeric organization ID."
+  }
 }
 
 variable "k8s_deploy_allowed_repos" {

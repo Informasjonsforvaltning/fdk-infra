@@ -18,14 +18,15 @@ resource "google_iam_workload_identity_pool_provider" "github" {
   disabled                           = false
 
   attribute_mapping = {
-    "google.subject"             = "assertion.sub"
-    "attribute.repository"       = "assertion.repository"
-    "attribute.actor"            = "assertion.actor"
-    "attribute.ref"              = "assertion.ref"
-    "attribute.repository_owner" = "assertion.repository_owner"
+    "google.subject"                = "assertion.sub"
+    "attribute.repository"          = "assertion.repository"
+    "attribute.actor"               = "assertion.actor"
+    "attribute.ref"                 = "assertion.ref"
+    "attribute.repository_owner"    = "assertion.repository_owner"
+    "attribute.repository_owner_id" = "assertion.repository_owner_id"
   }
 
-  attribute_condition = "assertion.repository_owner_id=='${var.github_organization_id}'"
+  attribute_condition = "assertion.repository_owner_id in ${jsonencode(var.github_organization_ids)}"
 
   oidc {
     issuer_uri = "https://token.actions.githubusercontent.com"
