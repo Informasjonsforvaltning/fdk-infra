@@ -1,0 +1,26 @@
+---
+# HTTP certificate for Elasticsearch from the internal CA, so clients trust a CA
+# that stays the same when the certificate is renewed.
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: elasticsearch-http
+spec:
+  secretName: elasticsearch-http-tls
+  issuerRef:
+    name: internal-ca
+    kind: ClusterIssuer
+  usages:
+    - server auth
+    - digital signature
+    - key encipherment
+  dnsNames:
+    - elasticsearch-es-http
+    - elasticsearch-es-http.staging
+    - elasticsearch-es-http.staging.svc
+    - elasticsearch-es-http.staging.svc.cluster.local
+    - elasticsearch-es-http.staging.es.local
+    - elasticsearch-es-internal-http.staging
+    - elasticsearch-es-internal-http.staging.svc
+    - "*.elasticsearch-es-master.staging.svc"
+    - "*.elasticsearch-es-data.staging.svc"

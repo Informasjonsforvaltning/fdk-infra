@@ -3,4 +3,5 @@ kind: Kustomization
 namespace: demo
 resources:
   - elasticsearch.yaml
+  - certificate.yaml
   - ../../base/elasticsearch-snapshots
