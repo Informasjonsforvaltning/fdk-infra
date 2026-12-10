@@ -13,3 +13,4 @@ resources:
   - postgres-dump-alerts.yaml
   - target-down-alerts.yaml
   - thanos-compactor-alerts.yaml
+  - trivy-findings-alerts.yaml

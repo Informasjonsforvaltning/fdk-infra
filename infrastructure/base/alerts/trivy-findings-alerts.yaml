@@ -1,0 +1,63 @@
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: trivy-findings-alerts
+  namespace: monitoring
+  labels:
+    # The Prometheus ruleSelector matches on this label alone. Without it the
+    # whole object is silently ignored and every rule below is a no-op.
+    release: monitoring-kube-prometheus-stack
+spec:
+  groups:
+    - name: trivy-findings
+      # Reports for a ReplicaSet outlive its rollout: once scaled to zero it is
+      # no longer scanned, but its reports stay until the ReplicaSet itself is
+      # deleted, and exposed-secret reports have no TTL. Without the join on
+      # kube_replicaset_spec_replicas these would fire for old revisions long
+      # after the image was replaced.
+      rules:
+        - alert: TrivyExposedSecret
+          annotations:
+            summary: Trivy found a secret in a running image
+            description: >-
+              {{ $labels.namespace }}/{{ $labels.resource_kind }}/{{ $labels.resource_name }}
+              (container {{ $labels.container_name }}, image
+              {{ $labels.image_repository }}:{{ $labels.image_tag }}) has
+              {{ $value }} {{ $labels.severity }} exposed-secret findings. See
+              the ExposedSecretReport in that namespace. A known false positive
+              belongs in the Trivy ignore file, not in this rule.
+          expr: >-
+            (
+              trivy_image_exposedsecrets{severity=~"Critical|High", resource_kind!="ReplicaSet"} > 0
+            )
+            or
+            (
+              trivy_image_exposedsecrets{severity=~"Critical|High", resource_kind="ReplicaSet"} > 0
+              and on (namespace, resource_name)
+              label_replace(kube_replicaset_spec_replicas > 0, "resource_name", "$1", "replicaset", "(.*)")
+            )
+          for: 1h
+          labels:
+            severity: warning
+
+        - alert: TrivyCriticalConfigAudit
+          annotations:
+            summary: Trivy found a critical misconfiguration
+            description: >-
+              {{ $labels.namespace }}/{{ $labels.resource_kind }}/{{ $labels.resource_name }}
+              has {{ $value }} critical config-audit findings. See the
+              ConfigAuditReport in that namespace.
+          expr: >-
+            (
+              trivy_resource_configaudits{severity="Critical", resource_kind!="ReplicaSet"} > 0
+            )
+            or
+            (
+              trivy_resource_configaudits{severity="Critical", resource_kind="ReplicaSet"} > 0
+              and on (namespace, resource_name)
+              label_replace(kube_replicaset_spec_replicas > 0, "resource_name", "$1", "replicaset", "(.*)")
+            )
+          for: 1h
+          labels:
+            severity: warning
