@@ -34,6 +34,24 @@ spec:
       # job deadline and the failure is reported as a scan error rather than a
       # timeout.
       timeout: 10m0s
+      # Known false positives, so that an exposed-secret finding is worth
+      # alerting on. Both are throwaway keys shipped inside third-party images:
+      # the urllib3 test-suite certificates bundled with gsutil in cloud-sdk,
+      # and the Debian snakeoil key in the skosmos base image. Entries match
+      # on rule and path together, so a real key elsewhere in the same image is
+      # still reported.
+      # The ".yaml" file name selects Trivy's structured ignore format, which
+      # is the only one that can scope an ignore to a path. Paths must start
+      # with "/" to match image scan targets.
+      ignoreFileName: .trivyignore.yaml
+      # A map, not a block string: the chart renders this through toYaml, which
+      # prefixes a string with a stray "|" and leaves an invalid file.
+      ignoreFile:
+        secrets:
+          - id: private-key
+            paths:
+              - "/google-cloud-sdk/platform/gsutil/third_party/urllib3/dummyserver/certs/*.key"
+              - "/etc/ssl/private/ssl-cert-snakeoil.key"
       # Each scan job downloads the vulnerability DB and, because the cache
       # backend is in-memory, holds it decompressed in RAM alongside the scan
       # working set, so the limit is sized for that rather than for idle use.
