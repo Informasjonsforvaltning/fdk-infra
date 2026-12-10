@@ -6,7 +6,7 @@ import {
 }
 
 resource "google_compute_ssl_policy" "tls" {
-  min_tls_version = "TLS_1_2"
+  min_tls_version = "TLS_1_3"
   name            = "${var.project_id}-tls"
   profile         = "RESTRICTED"
   project         = var.project_id
