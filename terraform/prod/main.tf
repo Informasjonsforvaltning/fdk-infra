@@ -1,6 +1,9 @@
 provider "google" {
   project = var.project_id
   region  = var.region
+
+  # Keep the provider from adding its own label to the resources it creates.
+  add_terraform_attribution_label = false
 }
 
 provider "kubernetes" {
