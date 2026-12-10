@@ -65,6 +65,7 @@ resource "google_container_cluster" "main" {
   monitoring_config {
     advanced_datapath_observability_config {
       enable_metrics = var.gke_cluster_config.monitoring_config.advanced_datapath_observability_enabled
+      enable_relay   = false
     }
 
     enable_components = var.gke_cluster_config.monitoring_config.enable_components
