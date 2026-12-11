@@ -39,6 +39,10 @@ spec:
       enabled: false
     query:
       replicaCount: 1
+      podSecurityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
       endpoints:
         static:
           - dnssrv+_grpc._tcp.monitoring-kube-prometheus-thanos-discovery.monitoring.svc.cluster.local
@@ -51,6 +55,10 @@ spec:
     queryFrontend:
       enabled: true
       replicaCount: 1
+      podSecurityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
       resources:
         requests:
           memory: 150Mi

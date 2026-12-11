@@ -24,6 +24,11 @@ spec:
       labels:
         app: clamav
     spec:
+      # Pod-level settings stop at seccomp: the entrypoint starts as root and
+      # writes outside the mounted volumes, as described on the container.
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: clamav
           # Official ClamAV image; runs both clamd and freshclam. Pinned to the

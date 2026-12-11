@@ -24,6 +24,20 @@ spec:
   upgrade:
     crds: CreateReplace
   values:
+    # The image runs as "nobody" by name, so the uid is set explicitly for
+    # runAsNonRoot to be verifiable.
+    securityContext:
+      runAsNonRoot: true
+      runAsUser: 65534
+      runAsGroup: 65534
+      seccompProfile:
+        type: RuntimeDefault
+    containerSecurityContext:
+      allowPrivilegeEscalation: false
+      readOnlyRootFilesystem: true
+      capabilities:
+        drop:
+          - ALL
     kafkaServer:
       - kafka-1.demo:9094
     sasl:

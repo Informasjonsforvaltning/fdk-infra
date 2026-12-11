@@ -21,6 +21,10 @@ spec:
     crds: CreateReplace
   values:
     excludeNamespaces: "kube-system"
+    podSecurityContext:
+      runAsNonRoot: true
+      seccompProfile:
+        type: RuntimeDefault
     serviceMonitor:
       enabled: true
       interval: 60s
