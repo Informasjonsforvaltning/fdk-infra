@@ -26,6 +26,10 @@ spec:
     defaultPackage:
       enabled: false
     replicaCount: 1
+    podSecurityContext:
+      runAsNonRoot: true
+      seccompProfile:
+        type: RuntimeDefault
     app:
       webhook:
         # The control-plane firewall of a private GKE cluster only reaches the

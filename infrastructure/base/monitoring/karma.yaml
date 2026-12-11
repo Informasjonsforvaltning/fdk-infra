@@ -15,11 +15,25 @@ spec:
       labels:
         app: karma
     spec:
+      # The image runs as root by default; karma only needs to read its config
+      # and listen on an unprivileged port.
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65534
+        runAsGroup: 65534
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: karma
           image: ghcr.io/prymitive/karma:v0.132
           ports:
             - containerPort: 8080
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
           volumeMounts:
             - name: config
               mountPath: /karma.yaml
