@@ -42,6 +42,16 @@ resource "google_container_node_pool" "pools" {
 
     labels = each.value.node_config.labels
 
+    # Elasticsearch requires vm.max_map_count >= 262144 and the node image
+    # defaults to 65530. Set on every pool so Elasticsearch can be scheduled
+    # anywhere without a privileged init container raising it per node.
+    # Changing sysctls re-creates the pool's nodes using its upgrade strategy.
+    linux_node_config {
+      sysctls = {
+        "vm.max_map_count" = "262144"
+      }
+    }
+
     metadata = each.value.node_config.metadata
 
     oauth_scopes = each.value.node_config.oauth_scopes
