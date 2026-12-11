@@ -20,7 +20,10 @@ spec:
   volumeClaimDeletePolicy: DeleteOnScaledownOnly
   nodeSets:
     - name: master
-      count: 2
+      # Three master-eligible nodes keep a quorum while one of them is down,
+      # for example when GKE drains its node. With two, only one of them
+      # votes, and losing that one leaves the cluster without a master.
+      count: 3
       config:
         node.roles: ["master"]
       podTemplate:
