@@ -30,12 +30,12 @@ spec:
       valuesKey: password
   values:
     coreDns:
-      enabled: false
+      enabled: true
     crds:
       upgradeJob:
         enabled: true
     kubeDns:
-      enabled: true
+      enabled: false
     defaultRules:
       rules:
         kubeControllerManager: false
@@ -342,6 +342,12 @@ spec:
                   - __meta_kubernetes_pod_annotation_prometheus_io_scrape
                 action: keep
                 regex: true
+              # kube-dns annotates a port it no longer serves; scraped via coreDns.
+              - source_labels:
+                  - __meta_kubernetes_namespace
+                  - __meta_kubernetes_pod_label_k8s_app
+                action: drop
+                regex: kube-system;kube-dns
               - source_labels:
                   - __meta_kubernetes_pod_annotation_prometheus_io_path
                 action: replace
