@@ -65,6 +65,13 @@ resource "google_storage_bucket_iam_member" "postgres_dump_object_admin" {
   member = "serviceAccount:${google_service_account.postgres_dump_sa.email}"
 }
 
+# Authoritative for this role: drops the projectViewer convenience grant, so Viewer cannot read dumps.
+resource "google_storage_bucket_iam_binding" "postgres_dumps_legacy_object_reader" {
+  bucket  = google_storage_bucket.postgres_dumps.name
+  role    = "roles/storage.legacyObjectReader"
+  members = []
+}
+
 resource "kubernetes_service_account" "postgres_dump_sa" {
   metadata {
     name      = var.postgres_dump_k8s_sa_name
