@@ -84,6 +84,12 @@ spec:
       secret:
         name: keycloak
         key: POSTGRESQL_PASSWORD
+    - name: spi-password-hashing--argon2--memory
+      value: "19456"
+    - name: spi-password-hashing--argon2--iterations
+      value: "2"
+    - name: spi-password-hashing--argon2--parallelism
+      value: "1"
   env:
     - name: USER_API_KEY
       secret:
