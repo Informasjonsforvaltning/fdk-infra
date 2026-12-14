@@ -169,7 +169,7 @@ spec:
       annotations:
         cluster-autoscaler.kubernetes.io/safe-to-evict: "true"
       service:
-        type: NodePort
+        type: ClusterIP
       alertmanagerSpec:
         logLevel: debug
         # Routing lives in `config` below, so this selector deliberately matches no
@@ -290,7 +290,7 @@ spec:
           url: http://monitoring-thanos-query-frontend.monitoring:9090
           defaultDatasourceScrapeInterval: 5s
       service:
-        type: NodePort
+        type: ClusterIP
       serviceMonitor:
         scrapeTimeout: 10s
       persistence:
@@ -300,7 +300,7 @@ spec:
     prometheus:
       enabled: true
       service:
-        type: NodePort
+        type: ClusterIP
       thanosService:
         enabled: true
       prometheusSpec:
