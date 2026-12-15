@@ -427,7 +427,7 @@ spec:
               # Default image only: each Keycloak CR sets its own image with
               # spec.image. Pinned by digest so a rebuild of the tag cannot
               # change what runs.
-              value: ghcr.io/informasjonsforvaltning/sso:26.8.2@sha256:b9e35939be30eeb5823166c27a5b7322b16b73799a88392a3665c2467e27cb8b
+              value: ghcr.io/informasjonsforvaltning/sso:26.8.2@sha256:2c3f5567dc0463bdec83f057d1cb17f8c9a1765c5c3b5e1310ca0ba1c87d49e6
           image: quay.io/keycloak/keycloak-operator:26.8.2
           imagePullPolicy: Always
           livenessProbe:
