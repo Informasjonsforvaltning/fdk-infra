@@ -61,9 +61,9 @@ resource "google_sql_database_instance" "main" {
     pricing_plan = "PER_USE"
     tier         = var.database_config.tier
 
-    # Database flags for performance tuning
+    # Flags from tfvars, plus SCRAM-SHA-256 for newly set passwords.
     dynamic "database_flags" {
-      for_each = var.database_config.database_flags
+      for_each = merge(var.database_config.database_flags, { password_encryption = "scram-sha-256" })
       content {
         name  = database_flags.key
         value = database_flags.value
