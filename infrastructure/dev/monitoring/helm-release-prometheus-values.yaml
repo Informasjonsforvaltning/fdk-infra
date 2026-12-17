@@ -12,6 +12,11 @@ spec:
       alertmanagerSpec:
         externalUrl: https://alertmanager.dev.fellesdatakatalog.digdir.no
     grafana:
+      envValueFrom:
+        GF_SECURITY_SECRET_KEY:
+          secretKeyRef:
+            name: grafana-secret-key
+            key: secret_key
       grafana.ini:
         server:
           domain: grafana.dev.fellesdatakatalog.digdir.no
