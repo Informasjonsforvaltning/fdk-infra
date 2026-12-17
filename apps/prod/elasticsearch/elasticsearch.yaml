@@ -10,6 +10,7 @@ spec:
     roles:
     - secretName: es-roles
     fileRealm:
+    - secretName: es-user-catalog-backend
     - secretName: es-user-catalog-view-api
     - secretName: es-user-concept-catalog
     - secretName: es-user-fdk-search-service
