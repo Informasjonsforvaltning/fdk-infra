@@ -283,6 +283,11 @@ spec:
                         alertname%3D%22{{- .Labels.alertname -}}%22%7D
                       {{- end -}}
     grafana:
+      envValueFrom:
+        GF_SECURITY_SECRET_KEY:
+          secretKeyRef:
+            name: grafana-secret-key
+            key: secret_key
       grafana.ini:
         security:
           cookie_secure: true
