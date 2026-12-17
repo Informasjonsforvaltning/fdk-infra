@@ -283,6 +283,9 @@ spec:
                         alertname%3D%22{{- .Labels.alertname -}}%22%7D
                       {{- end -}}
     grafana:
+      grafana.ini:
+        security:
+          cookie_secure: true
       deploymentStrategy:
         type: Recreate
       sidecar:
