@@ -45,6 +45,7 @@ resource "google_project_iam_member" "terraform_sa_managed_roles" {
   for_each = toset([
     "roles/serviceusage.serviceUsageAdmin", # google_project_service (enable APIs)
     "roles/iam.serviceAccountAdmin",        # google_service_account + SA IAM bindings
+    "roles/iam.serviceAccountUser",         # google_compute_project_metadata_item (actAs on the project)
     "roles/compute.admin",                  # security policies, disks, global addresses, resource policies
     "roles/cloudsql.admin",                 # google_sql_database_instance
     "roles/container.developer",            # in-cluster k8s object refresh (container.serviceAccounts.get)
