@@ -46,6 +46,7 @@ spec:
         - https://harvest-admin.api.staging.fellesdatakatalog.digdir.no/
         - https://informasjonsmodellkatalog.staging.fellesdatakatalog.digdir.no/
         - https://information-models.staging.fellesdatakatalog.digdir.no/
+        - https://iri.staging.norge.no/
         - https://mqa-scoring-api.staging.fellesdatakatalog.digdir.no/
         - https://nap.staging.fellesdatakatalog.digdir.no/
         - https://organization-bff.staging.fellesdatakatalog.digdir.no/
@@ -58,6 +59,7 @@ spec:
         - https://service-catalog.staging.fellesdatakatalog.digdir.no/
         - https://skosmos.staging.fellesdatakatalog.digdir.no/
         - https://sparql.staging.fellesdatakatalog.digdir.no/
+        - https://staging.data.norge.no/
         - https://staging.fellesdatakatalog.digdir.no/
         - https://statistics.api.staging.fellesdatakatalog.digdir.no/
         - https://terms.staging.fellesdatakatalog.digdir.no/

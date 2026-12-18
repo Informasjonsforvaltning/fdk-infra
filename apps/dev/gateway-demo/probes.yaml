@@ -38,10 +38,12 @@ spec:
         - https://dataset-catalog.demo.fellesdatakatalog.digdir.no/
         - https://datasettkatalog.demo.fellesdatakatalog.digdir.no/
         - https://datatjenestekatalog.demo.fellesdatakatalog.digdir.no/
+        - https://demo.data.norge.no/
         - https://demo.fellesdatakatalog.digdir.no/
         - https://harvest-admin.api.demo.fellesdatakatalog.digdir.no/
         - https://informasjonsmodellkatalog.demo.fellesdatakatalog.digdir.no/
         - https://information-models.demo.fellesdatakatalog.digdir.no/
+        - https://iri.demo.norge.no/
         - https://mqa-scoring-api.demo.fellesdatakatalog.digdir.no/
         - https://nap.demo.fellesdatakatalog.digdir.no/
         - https://organization-bff.demo.fellesdatakatalog.digdir.no/
