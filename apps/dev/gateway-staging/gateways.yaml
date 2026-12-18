@@ -87,6 +87,62 @@ spec:
           selector:
             matchLabels:
               kubernetes.io/metadata.name: demo
+    - name: https-staging-data
+      port: 443
+      protocol: HTTPS
+      hostname: staging.data.norge.no
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: staging-data-norge-no-tls
+      allowedRoutes:
+        namespaces:
+          from: Selector
+          selector:
+            matchLabels:
+              kubernetes.io/metadata.name: staging
+    - name: https-iri-staging
+      port: 443
+      protocol: HTTPS
+      hostname: iri.staging.norge.no
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: staging-data-norge-no-tls
+      allowedRoutes:
+        namespaces:
+          from: Selector
+          selector:
+            matchLabels:
+              kubernetes.io/metadata.name: staging
+    - name: https-demo-data
+      port: 443
+      protocol: HTTPS
+      hostname: demo.data.norge.no
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: demo-data-norge-no-tls
+      allowedRoutes:
+        namespaces:
+          from: Selector
+          selector:
+            matchLabels:
+              kubernetes.io/metadata.name: demo
+    - name: https-iri-demo
+      port: 443
+      protocol: HTTPS
+      hostname: iri.demo.norge.no
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: demo-data-norge-no-tls
+      allowedRoutes:
+        namespaces:
+          from: Selector
+          selector:
+            matchLabels:
+              kubernetes.io/metadata.name: demo
     # The dev monitoring hosts.
     - name: https
       port: 443

@@ -49,6 +49,7 @@ spec:
         - https://informasjonsmodellkatalog.fellesdatakatalog.digdir.no/
         - https://information-models.fellesdatakatalog.digdir.no/
         - https://informationmodels.fellesdatakatalog.digdir.no/
+        - https://iri.norge.no/
         - https://mqa-scoring-api.fellesdatakatalog.digdir.no/
         - https://nap.fellesdatakatalog.digdir.no/
         - https://organization-bff.fellesdatakatalog.digdir.no/
