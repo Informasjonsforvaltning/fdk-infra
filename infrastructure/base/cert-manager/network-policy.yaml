@@ -35,9 +35,8 @@ spec:
         - protocol: TCP
           port: 443
       to: []
-    # Allow HTTP for ACME challenges
+    # Allow HTTP for the ACME HTTP-01 self-check against the public Gateways
     - ports:
         - protocol: TCP
           port: 80
-      to:
-        - namespaceSelector: {}
+      to: []

@@ -1,0 +1,31 @@
+# Let's Encrypt certificates for hosts that resolve to staging-edge, one per
+# environment. Every name is validated on each renewal, so a name whose DNS
+# breaks blocks renewal of the whole certificate.
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: staging-data-norge-no-tls
+  namespace: gateway-staging
+spec:
+  secretName: staging-data-norge-no-tls
+  issuerRef:
+    name: letsencrypt
+    kind: ClusterIssuer
+  dnsNames:
+    - staging.data.norge.no
+    - iri.staging.norge.no
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: demo-data-norge-no-tls
+  namespace: gateway-staging
+spec:
+  secretName: demo-data-norge-no-tls
+  issuerRef:
+    name: letsencrypt
+    kind: ClusterIssuer
+  dnsNames:
+    - demo.data.norge.no
+    - iri.demo.norge.no
