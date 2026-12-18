@@ -1,0 +1,49 @@
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: cert-manager-alerts
+  namespace: monitoring
+  labels:
+    # Required by the Prometheus ruleSelector; without it the rules are ignored.
+    release: monitoring-kube-prometheus-stack
+spec:
+  groups:
+    - name: cert-manager
+      rules:
+        # A failed renewal leaves the old certificate Ready until it expires, so
+        # only the renewal time slipping into the past shows it. The time is 0
+        # before the first issuance, which the not-Ready alert covers.
+        - alert: CertManagerRenewalOverdue
+          expr: |
+            label_replace(
+              time() - max by (exported_namespace, name) (
+                certmanager_certificate_renewal_timestamp_seconds > 0
+              ) > 3600,
+              "namespace", "$1", "exported_namespace", "(.*)"
+            )
+          for: 1h
+          labels:
+            severity: warning
+          annotations:
+            summary: cert-manager has not renewed a certificate
+            description: >-
+              Certificate {{ $labels.name }} in {{ $labels.namespace }} passed
+              its renewal time {{ $value | humanizeDuration }} ago.
+        - alert: CertManagerCertificateNotReady
+          expr: |
+            label_replace(
+              max by (exported_namespace, name) (
+                certmanager_certificate_ready_status{condition!="True"}
+              ) == 1,
+              "namespace", "$1", "exported_namespace", "(.*)"
+            )
+          for: 1h
+          labels:
+            severity: warning
+          annotations:
+            summary: cert-manager certificate is not Ready
+            description: >-
+              Certificate {{ $labels.name }} in {{ $labels.namespace }} has not
+              been Ready for an hour, so its Secret is missing, outdated or
+              expired.
