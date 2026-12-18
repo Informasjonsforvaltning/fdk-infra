@@ -38,10 +38,6 @@ spec:
                   value: "true"
                 - name: cluster.name
                   value: elasticsearch
-                - name: ES_JAVA_OPTS
-                  # CVE-2026-114938 (Java4Shell): disable the vectorized Base64 decode intrinsic.
-                  # Remove once the bundled JDK includes the fix.
-                  value: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_decodeBlock
               resources:
                 requests:
                   memory: 2Gi
@@ -67,10 +63,3 @@ spec:
         spec:
           serviceAccountName: elasticsearch-snapshot-sa
           automountServiceAccountToken: true
-          containers:
-            - name: elasticsearch
-              env:
-                - name: ES_JAVA_OPTS
-                  # CVE-2026-114938 (Java4Shell): disable the vectorized Base64 decode intrinsic.
-                  # Remove once the bundled JDK includes the fix.
-                  value: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_decodeBlock
