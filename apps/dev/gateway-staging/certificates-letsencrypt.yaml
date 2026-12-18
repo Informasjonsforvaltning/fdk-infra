@@ -9,6 +9,7 @@ metadata:
   namespace: gateway-staging
 spec:
   secretName: staging-data-norge-no-tls
+  renewBefore: 840h # 35 days, ahead of the 30-day expiry alert
   issuerRef:
     name: letsencrypt
     kind: ClusterIssuer
@@ -23,6 +24,7 @@ metadata:
   namespace: gateway-staging
 spec:
   secretName: demo-data-norge-no-tls
+  renewBefore: 840h # 35 days, ahead of the 30-day expiry alert
   issuerRef:
     name: letsencrypt
     kind: ClusterIssuer
