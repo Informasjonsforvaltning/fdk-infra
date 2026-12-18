@@ -1,0 +1,14 @@
+# Let's Encrypt certificates for hosts that resolve to this Gateway.
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: iri-norge-no-tls
+  namespace: prod
+spec:
+  secretName: iri-norge-no-tls
+  issuerRef:
+    name: letsencrypt
+    kind: ClusterIssuer
+  dnsNames:
+    - iri.norge.no

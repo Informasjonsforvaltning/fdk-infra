@@ -1,6 +1,6 @@
 # Cert-Manager Infrastructure
 
-This directory contains the cert-manager configuration for internal TLS certificates.
+This directory contains the cert-manager configuration for internal and public TLS certificates.
 
 ## Overview
 
@@ -19,9 +19,14 @@ Cert-manager is a Kubernetes add-on that automates the management and issuance o
 ### 3. Cluster Issuers
 - **selfsigned-issuer**: Signs the root of the internal CA
 - **internal-ca**: Issues certificates for TLS between the Gateway and backends, such as Keycloak
+- **letsencrypt**: Issues certificates for public hosts with ACME HTTP-01 through the Gateways' http listeners
+- **letsencrypt-staging**: The same against Let's Encrypt's staging environment, for testing without hitting rate limits
 
-Certificates for the public hosts do not come from cert-manager. External Secrets
-delivers them from Secret Manager.
+Most public hosts use certificates that External Secrets delivers from Secret
+Manager. Each cluster's Let's Encrypt issuers attach the challenge route to one
+Gateway's http listener (dev: staging-edge, prod: prod). A Let's Encrypt
+Certificate must live in that Gateway's namespace, and its hosts must resolve to
+that Gateway.
 
 ### 4. Network Policies
 - **cert-manager-network-policy**: Restricts network access for security

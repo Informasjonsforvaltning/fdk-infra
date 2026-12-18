@@ -4,6 +4,7 @@ kind: Kustomization
 resources:
   - namespace.yaml
   - certificates.yaml
+  - certificates-letsencrypt.yaml
   - gateways.yaml
   - redirect.yaml
   - routes-staging.yaml
