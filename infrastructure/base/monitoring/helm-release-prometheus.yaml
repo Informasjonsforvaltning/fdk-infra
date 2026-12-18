@@ -36,6 +36,9 @@ spec:
         enabled: true
     kubeDns:
       enabled: false
+    kubelet:
+      serviceMonitor:
+        insecureSkipVerify: false
     defaultRules:
       rules:
         kubeControllerManager: false
