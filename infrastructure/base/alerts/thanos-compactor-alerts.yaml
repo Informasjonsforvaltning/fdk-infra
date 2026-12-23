@@ -18,10 +18,8 @@ spec:
           annotations:
             summary: Thanos compactor is halted
             description: >-
-              The Thanos compactor has halted and is no longer compacting or
-              applying retention. Blocks will accumulate until storage fills up.
-              Check the compactor logs for the critical error that caused the
-              halt.
+              Compaction and retention have stopped, so storage will fill up.
+              Check the compactor logs.
           expr: thanos_compact_halted == 1
           for: 15m
           labels:
@@ -33,8 +31,7 @@ spec:
           annotations:
             summary: Thanos compactor is not making progress
             description: >-
-              There are blocks waiting to be compacted, but the Thanos compactor
-              has not compacted, downsampled or cleaned anything in the last 6
+              Blocks are waiting, but the compactor has done nothing for 6
               hours. Check the compactor logs.
           # Deliberately not based on thanos_compact_iterations_total: that only
           # increments on a fully completed pass, which can take days while a
@@ -71,9 +68,8 @@ spec:
           annotations:
             summary: Thanos deletion backlog is not draining
             description: >-
-              {{ $value }} blocks are marked for deletion and the backlog has
-              not shrunk over the last 6h, so retention is not keeping up.
-              Check whether the compactor is halted or wedged.
+              {{ $value }} blocks are marked for deletion, and the number has
+              not dropped in 6 hours. Check the compactor logs.
           # Deliberately not a plain threshold. Working through a large one-off
           # backlog is normal and can take days - it fired for a week straight
           # while retention was in fact draining thousands of blocks. A backlog
