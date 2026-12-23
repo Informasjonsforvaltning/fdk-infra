@@ -17,9 +17,8 @@ spec:
           annotations:
             summary: Elasticsearch exporter cannot reach its cluster
             description: >-
-              The exporter in {{ $labels.namespace }} is running but cannot
-              reach Elasticsearch, so no cluster metrics are being collected.
-              Check the exporter logs and es.uri.
+              The exporter in {{ $labels.namespace }} cannot reach
+              Elasticsearch. Check the exporter logs and es.uri.
           expr: elasticsearch_clusterinfo_up == 0
           for: 15m
           labels:
@@ -31,9 +30,8 @@ spec:
           annotations:
             summary: No Elasticsearch exporter metrics at all
             description: >-
-              elasticsearch_clusterinfo_up is absent, so no exporter is
-              reporting. Every other Elasticsearch alert is blind while this
-              is firing.
+              No exporter is reporting, so no other Elasticsearch alert can
+              fire.
           expr: absent(elasticsearch_clusterinfo_up)
           for: 30m
           labels:
@@ -50,12 +48,13 @@ spec:
           labels:
             severity: critical
 
+        # Brief yellow during a rolling restart is normal, hence the hour.
         - alert: ElasticsearchClusterYellow
           annotations:
             summary: Elasticsearch cluster is yellow
             description: >-
-              Replica shards are unassigned in {{ $labels.namespace }}. Brief
-              yellow during a rolling restart is normal, so this waits an hour.
+              Replica shards in {{ $labels.namespace }} have been unassigned for
+              over an hour.
           expr: elasticsearch_cluster_health_status{color="yellow"} == 1
           for: 1h
           labels:
@@ -67,8 +66,8 @@ spec:
           annotations:
             summary: Elasticsearch SLM is not running
             description: >-
-              Snapshot lifecycle management is not in RUNNING state in
-              {{ $labels.namespace }}. Scheduled snapshots will not be taken.
+              SLM is not running in {{ $labels.namespace }}, so no scheduled
+              snapshots are taken.
           expr: elasticsearch_slm_stats_operation_mode{operation_mode="RUNNING"} == 0
           for: 30m
           labels:
@@ -78,8 +77,8 @@ spec:
           annotations:
             summary: Elasticsearch SLM snapshot failed
             description: >-
-              SLM policy {{ $labels.policy }} in {{ $labels.namespace }} has
-              recorded a failed snapshot in the last 24h.
+              SLM policy {{ $labels.policy }} in {{ $labels.namespace }} had a
+              failed snapshot in the last 24h.
           expr: increase(elasticsearch_slm_stats_snapshots_failed_total[24h]) > 0
           for: 30m
           labels:
@@ -92,7 +91,7 @@ spec:
             summary: No recent Elasticsearch snapshot
             description: >-
               The newest snapshot in {{ $labels.namespace }} is over 36h old.
-              The policy runs daily, so a backup has been missed.
+              Usual: daily.
           expr: >-
             (time() - max by (namespace) (elasticsearch_snapshot_stats_latest_snapshot_timestamp_seconds))
             > 129600

@@ -17,16 +17,15 @@ spec:
       # kube_replicaset_spec_replicas these would fire for old revisions long
       # after the image was replaced.
       rules:
+        # A known false positive belongs in the Trivy ignore file, not in this rule.
         - alert: TrivyExposedSecret
           annotations:
             summary: Trivy found a secret in a running image
             description: >-
               {{ $labels.namespace }}/{{ $labels.resource_kind }}/{{ $labels.resource_name }}
-              (container {{ $labels.container_name }}, image
-              {{ $labels.image_repository }}:{{ $labels.image_tag }}) has
-              {{ $value }} {{ $labels.severity }} exposed-secret findings. See
-              the ExposedSecretReport in that namespace. A known false positive
-              belongs in the Trivy ignore file, not in this rule.
+              ({{ $labels.image_repository }}:{{ $labels.image_tag }}) has
+              {{ $value }} {{ $labels.severity }} findings. See the
+              ExposedSecretReport.
           expr: >-
             (
               trivy_image_exposedsecrets{severity=~"Critical|High", resource_kind!="ReplicaSet"} > 0
@@ -46,8 +45,7 @@ spec:
             summary: Trivy found a critical misconfiguration
             description: >-
               {{ $labels.namespace }}/{{ $labels.resource_kind }}/{{ $labels.resource_name }}
-              has {{ $value }} critical config-audit findings. See the
-              ConfigAuditReport in that namespace.
+              has {{ $value }} critical findings. See the ConfigAuditReport.
           expr: >-
             (
               trivy_resource_configaudits{severity="Critical", resource_kind!="ReplicaSet"} > 0
