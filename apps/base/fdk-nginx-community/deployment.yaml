@@ -40,7 +40,7 @@ spec:
               memory: 32Mi
           livenessProbe:
             httpGet:
-              path: /ping
+              path: /health
               port: 8080
             initialDelaySeconds: 20
             periodSeconds: 30
