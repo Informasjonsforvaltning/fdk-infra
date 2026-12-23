@@ -98,6 +98,19 @@ resource "google_compute_security_policy" "search" {
   }
 
   rule {
+    action = "deny(403)"
+
+    match {
+      expr {
+        expression = var.cloud_armor_waf_expressions.search_client
+      }
+    }
+
+    preview  = true
+    priority = 1110
+  }
+
+  rule {
     action      = "deny(404)"
     description = "Health and metrics endpoints are internal"
 
