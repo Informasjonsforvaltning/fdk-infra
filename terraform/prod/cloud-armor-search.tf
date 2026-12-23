@@ -106,7 +106,7 @@ resource "google_compute_security_policy" "search" {
       }
     }
 
-    preview  = true
+    preview  = false
     priority = 1110
   }
 
