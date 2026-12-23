@@ -9,7 +9,7 @@ spec:
   targetNamespace: monitoring
   chart:
     spec:
-      version: 88.x
+      version: 96.x
       chart: kube-prometheus-stack
       sourceRef:
         kind: HelmRepository
@@ -32,7 +32,7 @@ spec:
     coreDns:
       enabled: true
       serviceMonitor:
-        bearerTokenFile: ""
+        authorization: null
     crds:
       upgradeJob:
         enabled: true
@@ -40,7 +40,8 @@ spec:
       enabled: false
     kubelet:
       serviceMonitor:
-        insecureSkipVerify: false
+        tlsConfig:
+          insecureSkipVerify: false
     defaultRules:
       rules:
         kubeControllerManager: false
