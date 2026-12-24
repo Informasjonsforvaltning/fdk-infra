@@ -15,3 +15,6 @@ patches:
       - op: replace
         path: /spec/template/spec/containers/0/volumeMounts/0/subPath
         value: nginx-prod.conf
+      - op: replace
+        path: /spec/replicas
+        value: 2
